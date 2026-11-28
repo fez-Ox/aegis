@@ -154,6 +154,20 @@ COMPACT = [
 
 # Extended set: adds common egocentric objects observed in the long-session
 # GT that the compact set cannot detect at all (laptop, headphones, phone).
+# Room-defining landmarks from config/vocabulary.yaml that the compact set
+# omits; adding them should let the room typer name living rooms/bedrooms.
+LANDMARK_EXTENDED = COMPACT + [
+    "refrigerator",
+    "dining table",
+    "coffee table",
+    "bed",
+    "sofa",
+    "wardrobe",
+    "nightstand",
+    "door",
+    "television",
+]
+
 EXTENDED = COMPACT + [
     "laptop",
     "desktop computer",
@@ -348,6 +362,14 @@ VARIANTS: dict[str, dict[str, Any]] = {
         "backend": "sam3",
         "model": "facebook/sam3",
         "prompts": EXTENDED,
+        "threshold": 0.2,
+        "batched": True,
+        "nms": 0.5,
+    },
+    "sam3_landmarks": {
+        "backend": "sam3",
+        "model": "facebook/sam3",
+        "prompts": LANDMARK_EXTENDED,
         "threshold": 0.2,
         "batched": True,
         "nms": 0.5,

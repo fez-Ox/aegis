@@ -73,6 +73,27 @@ with hand-labeled room GT (five demos, stress EgoLife clip, 11-min session):
 Decision: **keep 2.5**. The long session is an outlier, not a reason to change
 a threshold globally. This is the "adopt only on a wide range" rule in action.
 
+## Segmented VGGT experiment (rejected as default)
+
+Full pipeline on the 11-minute session with `vggt.window_size=60`,
+`window_overlap=12`, stride 10 (335 keyframes, six aligned windows):
+
+| Metric | single window (112 kf) | segmented (335 kf) |
+|---|---:|---:|
+| Trajectory span | 1.78 m | **3.08 m** |
+| Gravity | floor_plane, conf 0.371 | camera_prior, conf 0.2 (fused floor smeared, 1.4% inliers) |
+| Room segmentation (GT) | 0.625 | 0.624 |
+| Region recall | 0.333 | 0.333 |
+| Query correctness | 0.4 | 0.4 |
+
+At the shipped radius 2.5 the extra geometry does **not** change any GT
+metric. A radius sweep on the segmented trajectory reaches region recall 1.0
+at radius 0.7, but the seven-dataset sweep rejects that radius globally.
+Conclusion: windowing is implemented and unit-tested as an opt-in
+(`vggt.window_size`, default 0) but is **not adopted** as the default. A
+low-slice gravity fallback was prototyped, broke an existing no-floor test and
+showed no metric gain, so it was reverted.
+
 ## Implemented geometry change (under test)
 
 `vggt.window_size` + `window_overlap` add overlapping-window reconstruction
