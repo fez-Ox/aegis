@@ -5,6 +5,10 @@ decision, memory-control study, and the long-term persistence plan is:
 
 **[`docs/evaluation_suite.md`](../docs/evaluation_suite.md)**
 
+For the FYP-2 checklist (what to evaluate, how, why, in what order, mapped to
+SC1–SC9 and AC-01–AC-35), see
+**[`docs/evaluation_plan.md`](../docs/evaluation_plan.md)**.
+
 This directory contains only the runnable harness, templates, configs, and
 generated reports. Start with the main document, then use these commands.
 
