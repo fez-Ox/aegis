@@ -254,6 +254,17 @@ class RoomMemoryConfig:
     landmark_min_votes: int = 2
     landmark_min_confidence: float = 0.8
     landmark_distinct_instances: bool = True
+    # Generic object-to-room hints used only when no landmark types a zone.
+    object_room_hints: dict[str, str] = field(
+        default_factory=lambda: {
+            "shoes": "Entryway",
+            "plate": "Kitchen",
+            "bowl": "Kitchen",
+            "cooking pot": "Kitchen",
+            "bottle": "Kitchen",
+            "food container": "Kitchen",
+        }
+    )
 
 
 @dataclass(frozen=True, slots=True)

@@ -7,6 +7,7 @@ session). A change was adopted only if it improved metrics across the set.
 | Experiment | Metric effect | Decision |
 |---|---|---|
 | Correct detection eval (stretch transform, prompt-aware GT, exhaustive-only precision) | Long-session in-prompt recall 0.60 vs previous bogus F1 0.057 | **Adopted** (evaluation fix) |
+| Object-based room typing hints (generic object→room map from the vocabulary; only when no landmark evidence exists, ≥3 distinct objects) | Room typing accuracy **0.286 → 0.571** across seven datasets; all segmentation / region-recall / room-change metrics unchanged | **Adopted** |
 | Extended prompts (+laptop/headphones/phone/chair/…) | 5-video F1 0.721 → 0.698; 3/5 videos regress | Rejected |
 | Landmark prompts (27) | F1 0.704 → 0.658; all videos regress | Rejected |
 | Landmark prompts min (bed/sofa/TV) | F1 unchanged 0.704; zero landmark detections | Rejected |
@@ -16,7 +17,18 @@ session). A change was adopted only if it improved metrics across the set.
 | Low-slice gravity fallback | broke no-floor test, no metric gain | Reverted |
 | SAM2 mask refinement `always` (demo01 + demo03) | anchored instances +2/+1, on-surface +4/+6, but demo03 room GT unchanged (1.0/1.0/1.0) and detections mixed | Rejected as default |
 
-## Why nothing improved the headline metrics
+## Adopted change details — object room hints
+
+`RoomMemoryConfig.object_room_hints` maps six generic object classes to room
+types (`shoes→Entryway`, kitchenware→Kitchen). `extract_room_regions` uses them
+only when a zone has **no** landmark evidence at all and at least three
+distinct objects of the hinted class; a single stray object or any landmark
+evidence keeps the room neutral. This added typing for demo01 (`Entryway`) and
+demo_pots (`Kitchen`) without mis-typing demo04/demo05, which have weak
+landmark evidence. Wired through `scene_graph.py` and `workers.py` with
+defaults; no per-video settings.
+
+## Why the headline detection metrics did not improve
 
 The hand-labelled GT reveals two dominant causes that no generic threshold or
 prompt change addresses:

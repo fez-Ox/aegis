@@ -724,6 +724,7 @@ def run_detect_and_lift(
         landmark_min_votes=config.memory.rooms.landmark_min_votes,
         landmark_min_confidence=config.memory.rooms.landmark_min_confidence,
         landmark_distinct_instances=config.memory.rooms.landmark_distinct_instances,
+        object_room_hints=config.memory.rooms.object_room_hints,
         vocabulary=vocabulary,
         gravity=gravity,
         wallclock_by_frame=wallclock_by_frame,

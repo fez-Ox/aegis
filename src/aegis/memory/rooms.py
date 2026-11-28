@@ -178,6 +178,8 @@ def extract_room_regions(
     landmark_min_votes: int = 1,
     landmark_min_confidence: float = 0.0,
     landmark_distinct_instances: bool = False,
+    object_room_hints: Mapping[str, str] | None = None,
+    object_hint_min_votes: int = 3,
     doorway_step: float | None = None,
     merge_same_type: bool = False,
     vocabulary: Vocabulary | None = None,
@@ -291,10 +293,21 @@ def extract_room_regions(
     votes: list[dict[str, int]] = [{} for _ in valid_zones]
     evidence: list[set[str]] = [set() for _ in valid_zones]
     tracks: list[dict[str, set[int]]] = [{} for _ in valid_zones]
+    any_landmark: list[bool] = [False for _ in valid_zones]
     for box in boxes_3d:
+        entry = vocab.entry(box.label)
+        if entry.room_type is None or entry.role not in {"landmark", "anchor"}:
+            continue
+        low_center = np.asarray(box.center, dtype=np.float64)
+        near = [
+            index
+            for index, zone in enumerate(valid_zones)
+            if _horizontal_distance(low_center, zone.centroid, frame) <= evidence_radius
+        ]
+        for index in near:
+            any_landmark[index] = True
         if float(box.confidence) < landmark_min_confidence:
             continue
-        entry = vocab.entry(box.label)
         if entry.room_type is None or entry.role not in {"landmark", "anchor"}:
             continue
         center = np.asarray(box.center, dtype=np.float64)
@@ -310,6 +323,24 @@ def extract_room_regions(
             votes[best_index][room_type] = votes[best_index].get(room_type, 0) + 1
             tracks[best_index].setdefault(room_type, set()).add(int(box.track_id))
             evidence[best_index].add(entry.display)
+
+    # Object hints are a weak fallback for zones with no landmark evidence.
+    object_votes: list[dict[str, int]] = [{} for _ in valid_zones]
+    if object_room_hints:
+        for box in boxes_3d:
+            if box.is_hand or box.is_in_hand:
+                continue
+            hint = object_room_hints.get(vocab.canonical(box.label).lower())
+            if not hint:
+                continue
+            center = np.asarray(box.center, dtype=np.float64)
+            distances = [
+                _horizontal_distance(center, zone.centroid, frame)
+                for zone in valid_zones
+            ]
+            index = int(np.argmin(distances))
+            if distances[index] <= evidence_radius:
+                object_votes[index][hint] = object_votes[index].get(hint, 0) + 1
 
     # Deterministic room IDs in temporal order of first observation.
     valid_zones.sort(key=lambda zone: min(zone.timestamps))
@@ -335,8 +366,21 @@ def extract_room_regions(
                 or len(tracks[zone_index].get(room_type, ())) >= landmark_min_votes
             )
         }
+        typed = False
         if eligible:
             room_type = min(eligible.items(), key=lambda item: (-item[1], item[0]))[0]
+            typed = True
+        elif (
+            not any_landmark[zone_index]
+            and object_votes[zone_index]
+            and max(object_votes[zone_index].values()) >= object_hint_min_votes
+        ):
+            room_type = min(
+                object_votes[zone_index].items(), key=lambda item: (-item[1], item[0])
+            )[0]
+            evidence[zone_index].update(object_votes[zone_index])
+            typed = True
+        if typed:
             typed_counts[room_type] = typed_counts.get(room_type, 0) + 1
             label = (
                 room_type
