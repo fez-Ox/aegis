@@ -73,6 +73,25 @@ with hand-labeled room GT (five demos, stress EgoLife clip, 11-min session):
 Decision: **keep 2.5**. The long session is an outlier, not a reason to change
 a threshold globally. This is the "adopt only on a wide range" rule in action.
 
+## Room-landmark prompt experiment (rejected)
+
+Adding vocabulary room-defining landmarks to the prompt set:
+- 27 prompts (refrigerator, dining table, coffee table, bed, sofa, wardrobe,
+  nightstand, door, television): five-video F1 0.704 → 0.658, regressing all
+  five videos.
+- 21 prompts (only bed, sofa, television added): F1 exactly unchanged 0.704
+  on all five videos, but SAM3 emitted **zero** bed/sofa/television detections
+  even at the raw 0.2 threshold — so it cannot improve room typing.
+Both rejected. Room typing cannot be fixed by prompt coverage alone.
+
+## Raw generation threshold experiment (no effect)
+
+Lowering SAM3's `post_process_instance_segmentation` threshold from 0.2 to
+0.1 raised raw recall (0.793 → 0.845) but after the shipped category
+thresholds (all ≥ 0.4) the five-video F1 was **identical** (0.690 on both
+A10G runs, per-video identical). The extra low-confidence detections are all
+filtered; rejected as a pointless change.
+
 ## Segmented VGGT experiment (rejected as default)
 
 Full pipeline on the 11-minute session with `vggt.window_size=60`,
