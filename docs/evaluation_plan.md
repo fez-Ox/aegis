@@ -443,6 +443,106 @@ threshold, and its dependency or FYP-2 task (P-numbers from report Ch. 10).
 - **For each FYP-2 package:** add at least one test or evaluation script that
   produces its result (report Ch. 10 rule).
 
+### E19. External comparison: MemPal (Maniar et al., IUI '25)
+- **Why:** MemPal is the closest prior system and is already cited in Ch. 2
+  (`mempal2025`). Like Aegis, it uses a wearable egocentric camera, answers
+  "where are my X?", localises rooms from a home tour, and has an "I'm not sure"
+  fallback. Examiners will ask how Aegis compares. MemPal stores a *text diary*
+  (GPT-4V captions in a vector DB). Aegis stores a *room–anchor–object scene
+  graph with state runs*. That difference is the thesis, so it has to be shown
+  on data.
+- **What we can and cannot compare:** MemPal is closed (GPT-4V, no released
+  code or data), and its user study had N = 15 older adults with ethics
+  approval. We cannot re-run MemPal, and we must not claim to beat their user
+  study. We *can*:
+  1. compare against their published numbers using **their protocol**;
+  2. compare against a **MemPal-style baseline on our own data**.
+
+#### E19a. Published-number comparison (same protocol, different homes)
+
+Use MemPal's object-finding protocol (their §5.1):
+- **Objects:** their 20 objects, with substitutes where needed: folder, cup,
+  phone, bottle, medication, glasses, headphones, book, charger, remote, ID
+  card, ring, wallet, watch, magnifying glass, tape, scissors, ruler, mouse,
+  keys.
+- **Placement:** half hidden and half visible, spread evenly across rooms. The
+  wearer places them while recording.
+- **Retrieval:** query every object about 40 minutes later.
+- **Scoring:** label each answer with MemPal's four categories. Two annotators
+  label independently, without knowing which condition they are scoring.
+
+| MemPal measure | MemPal result | Aegis equivalent | Aegis eval |
+|---|---|---|---|
+| Correct audio answer (room + background right) | 72% (66/92) | Top-1 correct place | E1 |
+| Incorrect location (object right, room wrong) | 22% | `WRONG_ROOM` | E1/E7 |
+| Object misidentified | 24% | `ID_SWITCH` / `FALSE_MERGE` / wrong label | E8 |
+| No object detected | 12% | `MISS_DET` | E8 |
+| Room localisation accuracy | 78% | keyframe room segmentation accuracy | E7 |
+| Query latency (voice in → audio out) | mean 2.17 s (SD 0.68), n = 204 | end-to-end latency; report **mean and SD** too, as well as p95 | E6 |
+| SUS | 69.4 (SD 17.3), n = 12 | SUS | E16 |
+| Abstention | "I'm not sure" (not scored) | abstention precision/recall | E4 (Aegis scores it, MemPal does not) |
+
+Then **extend the protocol where MemPal stopped**. Their §8.1.2 says
+retrieval after only 40 minutes was a limitation, because participants
+remembered placing the objects. Re-query the same objects after **1 day and 7
+days**, with logged moves in between (E10). This is where a persistent state
+graph should beat a caption diary, so it is the comparison that makes the
+thesis point.
+
+**Caveats to state in the thesis:**
+- The homes, cameras and users are different. MemPal used a 235° neck-worn
+  fisheye; Aegis uses a phone.
+- MemPal's figures come from a real older-adult study; ours come from
+  volunteers.
+- The numbers are context only, not a head-to-head result.
+
+#### E19b. MemPal-style baseline on our data (fair head-to-head)
+
+Build a small caption-diary baseline that follows MemPal's documented design
+(their §4.3, App. B):
+1. Caption keyframes in which a hand is visible with a VLM: hand-held object,
+   activity, background.
+2. Tag each caption with the current room.
+3. Embed the text (MiniLM) and store it with its timestamp.
+4. Answer with the most recent exact object match. Otherwise use top-k = 10
+   cosine retrieval, then an LLM answers in the form "last seen at [time] in
+   [room] near [background]".
+
+Run it and Aegis on the **same frozen frames and the same query banks**:
+`demo05`, the EgoLife bank and the E10 pilot. Score both with the same rules.
+
+| Compare | Expected Aegis advantage | Expected baseline advantage |
+|---|---|---|
+| Top-1 place, same session | anchor and relation precision ("on the desk" rather than "near a figurine") | richer free-text description |
+| After 1 day and 7 days, after moves | state runs replace the old location | the diary may return a stale caption |
+| Similar duplicates | instance IDs | none (MemPal's 24% misidentified) |
+| Unanswerable queries | calibrated abstention | uncalibrated "not sure" |
+| Storage per hour and cost per hour | compaction | text is small, but there is a VLM call per batch |
+
+- **Report:** the same metrics as E1, E4 and E10 for both systems, the
+  per-category failure counts, and a paired comparison on identical queries
+  (McNemar's test on correct/incorrect pairs).
+- **Cost:** the baseline needs VLM calls, so budget it the same way as E17.
+- **Fallback if time is short:** if the baseline cannot be built, do E19a only
+  and say so plainly.
+
+#### Study-design lessons to adopt from MemPal (affects E16)
+- **A within-subject baseline beats a SUS score alone.** Run each participant
+  with no aid vs. Aegis, in counterbalanced order. Measure:
+  - retrieval success within 3 minutes;
+  - path length (rooms searched);
+  - Raw NASA-TLX;
+  - 7-point Likert confidence and recall difficulty.
+  With non-normal data, use Friedman and Wilcoxon tests with Bonferroni
+  correction (n is small).
+- **Report results with all trials included.** MemPal's headline result
+  excluded trials where the system answered wrongly (28% of MemPal trials).
+  With those trials included, its significance against no aid was lost
+  (p = .054). Report **all trials** as the primary result and the filtered
+  set only as secondary.
+- **Collect the same 7-point Likert items** (helpfulness, ease of use, trust,
+  answer length) so the numbers are directly comparable.
+
 ---
 
 ## 3. Order of work (dependencies)
@@ -461,6 +561,7 @@ Iteration 4
   P2.4 controlled room ──> E9
   P2.7 7-day pilot ──> E10 persistence + E13 storage + E6 latency at day N
   Ethics approval ──> E16 usability + E14 speech (same sessions)
+  E19a MemPal protocol (run inside E10 pilot setup); E19b baseline after E1 bank is frozen
   E17 cost (from the logs of everything above)
 ```
 
