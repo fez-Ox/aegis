@@ -15,19 +15,28 @@ import json
 import sys
 from pathlib import Path
 
-PLAN = Path("evaluation/annotations/heldout_windows.json")
+PLAN = Path("evaluation/annotations/heldout_windows_v2.json")
 GPU_STAGES = {"vggt", "detect_and_lift"}
 L4_USD_PER_HOUR = 0.80
 OVERHEAD = 1.5
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
     import modal
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suffix", default="", help="detector arm suffix, e.g. _sam3")
+    parser.add_argument("--plan", type=Path, default=PLAN)
+    args = parser.parse_args(argv)
+
     volume = modal.Volume.from_name("aegis-poc-data")
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
     done, gpu_seconds, stage_totals = 0, 0.0, {}
-    names = [s["dataset_id"] for w in plan["windows"] for s in w.get("segments", [])]
+    names = [
+        s["dataset_id"] + args.suffix for w in plan["windows"] for s in w.get("segments", [])
+    ]
     for name in names:
         try:
             raw = b"".join(volume.read_file(f"{name}/outputs/benchmark_stats.json"))

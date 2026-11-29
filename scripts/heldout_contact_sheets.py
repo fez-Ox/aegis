@@ -23,7 +23,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-PLAN = Path("evaluation/annotations/heldout_windows.json")
+PLAN = Path("evaluation/annotations/heldout_windows_v2.json")
 SHEETS = Path("outputs/evaluation/heldout/contact_sheets")
 TEMPLATE = Path("evaluation/annotations/heldout_rooms.json")
 VOLUME = "aegis-poc-data"

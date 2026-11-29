@@ -1,15 +1,22 @@
 """Run the frozen held-out EgoLife set (A2-A6) through the pipeline and score it.
 
-Reads ``evaluation/annotations/heldout_windows.json`` and, for every wearer,
-runs ``egolife_eval.py`` once per window against that wearer's frozen bank in
-``evaluation/annotations/heldout/``. Wearers run in parallel (separate memory
-stores); a wearer's windows run in day order so day 6 sees day 3's memory.
+For every wearer, runs ``egolife_eval.py`` once per window against that
+wearer's frozen bank. Wearers run in parallel (separate memory stores); a
+wearer's windows run in day order so later days see earlier memory.
 
-The videos must already be in the Modal volume (``egolife_fetch.py --modal``).
+``--version``: ``v1`` = days 3, 6 (``heldout_windows.json``, banks in
+``heldout/``); ``v2`` = days 2, 3, 5, 6 (``heldout_windows_v2.json``, banks in
+``heldout_v2/``). v1 outputs are never overwritten by v2.
 
-    uv run python scripts/run_heldout.py              # plan only
-    uv run python scripts/run_heldout.py --execute    # GPU, ~$5
-    uv run python scripts/run_heldout.py --replay     # CPU, from stored graphs
+``--arm``: ``yoloe`` runs ``config/egolife.yaml`` end to end; ``sam3`` runs the
+pre-registered ``config/heldout_sam3.yaml`` detect stage only, on segments
+cloned with ``heldout_clone_geometry.py`` (``<id>_sam3``), so both arms share
+identical frames and geometry.
+
+    uv run python scripts/run_heldout.py                                 # plan only
+    uv run python scripts/run_heldout.py --execute --days 2,5            # YOLOE, GPU
+    uv run python scripts/run_heldout.py --execute --arm sam3            # SAM3, GPU
+    uv run python scripts/run_heldout.py --replay [--arm sam3]           # CPU
 """
 
 from __future__ import annotations
@@ -21,20 +28,47 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PLAN = Path("evaluation/annotations/heldout_windows.json")
-BANKS = Path("evaluation/annotations/heldout")
-OUT = Path("outputs/evaluation/heldout")
+VERSIONS = {
+    "v1": {
+        "plan": Path("evaluation/annotations/heldout_windows.json"),
+        "banks": Path("evaluation/annotations/heldout"),
+        "out": Path("outputs/evaluation/heldout"),
+        "home": "heldout",
+    },
+    "v2": {
+        "plan": Path("evaluation/annotations/heldout_windows_v2.json"),
+        "banks": Path("evaluation/annotations/heldout_v2"),
+        "out": Path("outputs/evaluation/heldout_v2"),
+        "home": "heldout_v2",
+    },
+}
+ARMS = {
+    "yoloe": {"config": "config/egolife.yaml", "suffix": "", "stage": "full"},
+    "sam3": {"config": "config/heldout_sam3.yaml", "suffix": "_sam3", "stage": "detect"},
+}
 
 
-def home_id(wearer: str) -> str:
-    return f"heldout_{wearer.lower()}"
+def arm_suffix(arm: str) -> str:
+    return ARMS[arm]["suffix"]
+
+
+def out_dir(args: argparse.Namespace) -> Path:
+    base = VERSIONS[args.version]["out"]
+    return base if args.version == "v1" else base / args.arm
+
+
+def home_id(wearer: str, args: argparse.Namespace) -> str:
+    return f"{VERSIONS[args.version]['home']}_{wearer.lower()}{arm_suffix(args.arm)}"
 
 
 def commands(window: dict, args: argparse.Namespace) -> list[str]:
     wearer, day = window["wearer"], window["day"]
+    arm = ARMS[args.arm]
     command = [
         sys.executable,
         "scripts/egolife_eval.py",
+        "--config-path",
+        arm["config"],
         "--participant",
         wearer,
         "--days",
@@ -44,14 +78,16 @@ def commands(window: dict, args: argparse.Namespace) -> list[str]:
         "--minutes",
         "30",
         "--home-id",
-        home_id(wearer),
+        home_id(wearer, args),
         "--bank",
-        str(BANKS / f"{wearer}.json"),
+        str(VERSIONS[args.version]["banks"] / f"{wearer}.json"),
         "--out",
-        str(OUT / f"{wearer}_d{day}"),
+        str(out_dir(args) / f"{wearer}_d{day}"),
     ]
+    if arm["suffix"]:
+        command += ["--dataset-suffix", arm["suffix"]]
     if args.execute:
-        command += ["--execute", "--no-upload", "--skip-existing"]
+        command += ["--execute", "--no-upload", "--skip-existing", "--stage", arm["stage"]]
         if args.cleanup:
             command.append("--cleanup")
     elif args.replay:
@@ -60,14 +96,14 @@ def commands(window: dict, args: argparse.Namespace) -> list[str]:
 
 
 def run_wearer(wearer: str, windows: list[dict], args: argparse.Namespace) -> str:
-    log = OUT / f"{wearer}.log"
+    log = out_dir(args) / f"{wearer}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("a", encoding="utf-8") as handle:
         ordered = sorted(windows, key=lambda item: item["day"])
         for position, window in enumerate(ordered):
             command = commands(window, args)
             if args.replay and position > 0:
-                command.append("--keep-store")  # day 6 sees day 3's memory
+                command.append("--keep-store")  # later days see earlier memory
             handle.write("$ " + " ".join(command) + "\n")
             handle.flush()
             result = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT)
@@ -81,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--execute", action="store_true", help="run on Modal GPU")
     mode.add_argument("--replay", action="store_true", help="re-ingest stored graphs")
+    parser.add_argument("--version", choices=sorted(VERSIONS), default="v2")
+    parser.add_argument("--arm", choices=sorted(ARMS), default="yoloe")
     parser.add_argument("--wearers", default=None, help="comma list, default all")
     parser.add_argument("--days", default=None, help="comma list of days, default all")
     parser.add_argument(
@@ -89,8 +127,10 @@ def main(argv: list[str] | None = None) -> int:
         help="delete extracted frames from the volume (off: they feed room labelling)",
     )
     args = parser.parse_args(argv)
+    if args.version == "v1" and args.arm != "yoloe":
+        parser.error("v1 was YOLOE only")
 
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
+    plan = json.loads(VERSIONS[args.version]["plan"].read_text(encoding="utf-8"))
     by_wearer: dict[str, list[dict]] = {}
     for window in plan["windows"]:
         if window["start"] is None:
@@ -109,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Plan only. Add --execute to run on Modal.")
         return 0
 
-    with ThreadPoolExecutor(max_workers=len(by_wearer)) as pool:
+    with ThreadPoolExecutor(max_workers=max(1, len(by_wearer))) as pool:
         results = list(
             pool.map(lambda item: run_wearer(item[0], item[1], args), by_wearer.items())
         )

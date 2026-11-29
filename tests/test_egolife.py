@@ -558,3 +558,8 @@ def test_missing_object_fails_expected_room_and_place() -> None:
     assert result["present_ok"] is False
     unscored = score_query(Query(id="r", item="mug", asked_day=3), None)
     assert unscored["room_ok"] is None
+
+
+def test_dataset_id_suffix_names_a_second_detector_arm() -> None:
+    assert dataset_id(3, 0, "A2_ALICE", "_sam3") == "egolife_a2_alice_d3_s00_sam3"
+    assert dataset_id(3, 0, "A2_ALICE") == "egolife_a2_alice_d3_s00"

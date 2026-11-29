@@ -15,6 +15,7 @@ Without ``--execute`` it prints the plan and cost estimate only.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import shutil
@@ -83,7 +84,7 @@ def plan_segments(
                 (
                     day,
                     index,
-                    dataset_id(day, index, participant),
+                    dataset_id(day, index, participant, args.dataset_suffix),
                     segment_start(day, segment[0].stamp, args.base_date),
                     len(segment),
                 )
@@ -342,6 +343,16 @@ def main(argv: list[str] | None = None) -> int:
         help="re-ingest downloaded graphs into a fresh store and score, no Modal",
     )
     parser.add_argument(
+        "--dataset-suffix",
+        default="",
+        help="segment id suffix of a second detector arm, e.g. _sam3",
+    )
+    parser.add_argument(
+        "--stage",
+        default="full",
+        help="run_pipeline stage for --execute (detect = reuse frames and geometry)",
+    )
+    parser.add_argument(
         "--keep-store",
         action="store_true",
         help="with --replay: add to the existing replay store instead of resetting it "
@@ -380,7 +391,12 @@ def main(argv: list[str] | None = None) -> int:
     queries = []
     if args.bank.exists():
         payload = json.loads(args.bank.read_text(encoding="utf-8"))
-        queries = [Query(**item) for item in payload.get("queries", [])]
+        # Banks may carry extra keys (v2 adds "kind"); Query takes its own fields.
+        known = {f.name for f in dataclasses.fields(Query)}
+        queries = [
+            Query(**{k: v for k, v in item.items() if k in known})
+            for item in payload.get("queries", [])
+        ]
 
     if args.rescore:
         return rescore(args, config, queries, home_id)
@@ -484,7 +500,7 @@ def main(argv: list[str] | None = None) -> int:
                     "--recorded-at",
                     start.isoformat(),
                     "--stage",
-                    "full",
+                    args.stage,
                     "--home-id",
                     home_id,
                 ]

@@ -139,16 +139,19 @@ def group_segments(
 DEFAULT_PARTICIPANT = "A1_JAKE"
 
 
-def dataset_id(day: int, segment: int, participant: str = DEFAULT_PARTICIPANT) -> str:
+def dataset_id(
+    day: int, segment: int, participant: str = DEFAULT_PARTICIPANT, suffix: str = ""
+) -> str:
     """Stable dataset id for one segment; also the Modal Volume prefix.
 
     A1_JAKE keeps the original unprefixed ids so existing stores and reports
     still resolve; every other wearer is prefixed so segments never collide.
+    ``suffix`` names a second detector arm run on the same segment (``_sam3``).
     """
 
     if participant == DEFAULT_PARTICIPANT:
-        return f"egolife_d{day}_s{segment:02d}"
-    return f"egolife_{participant.lower()}_d{day}_s{segment:02d}"
+        return f"egolife_d{day}_s{segment:02d}{suffix}"
+    return f"egolife_{participant.lower()}_d{day}_s{segment:02d}{suffix}"
 
 
 def caption_dir(participant: str = DEFAULT_PARTICIPANT) -> Path:

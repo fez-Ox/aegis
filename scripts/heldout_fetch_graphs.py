@@ -15,15 +15,24 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PLAN = Path("evaluation/annotations/heldout_windows.json")
+PLAN = Path("evaluation/annotations/heldout_windows_v2.json")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
     import modal
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--suffix", default="", help="detector arm suffix, e.g. _sam3")
+    parser.add_argument("--plan", type=Path, default=PLAN)
+    args = parser.parse_args(argv)
+
     volume = modal.Volume.from_name("aegis-poc-data")
-    plan = json.loads(PLAN.read_text(encoding="utf-8"))
-    names = [s["dataset_id"] for w in plan["windows"] for s in w.get("segments", [])]
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    names = [
+        s["dataset_id"] + args.suffix for w in plan["windows"] for s in w.get("segments", [])
+    ]
     fetched, have, pending = 0, 0, []
     for name in names:
         local = Path("outputs") / name / "objects"
