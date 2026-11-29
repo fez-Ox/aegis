@@ -51,7 +51,9 @@ def commands(window: dict, args: argparse.Namespace) -> list[str]:
         str(OUT / f"{wearer}_d{day}"),
     ]
     if args.execute:
-        command += ["--execute", "--no-upload", "--skip-existing", "--cleanup"]
+        command += ["--execute", "--no-upload", "--skip-existing"]
+        if args.cleanup:
+            command.append("--cleanup")
     elif args.replay:
         command.append("--replay")
     return command
@@ -77,6 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--execute", action="store_true", help="run on Modal GPU")
     mode.add_argument("--replay", action="store_true", help="re-ingest stored graphs")
     parser.add_argument("--wearers", default=None, help="comma list, default all")
+    parser.add_argument(
+        "--cleanup",
+        action="store_true",
+        help="delete extracted frames from the volume (off: they feed room labelling)",
+    )
     args = parser.parse_args(argv)
 
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
