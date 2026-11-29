@@ -1,0 +1,11 @@
+section,metric,k,n,value,ci_low,ci_high,target,verdict,reproduced,source,note
+Held-out,Held-out 'where' accuracy (present + right place/room),8,18,0.444,0.246,0.663,0.7,FAIL,yes,scripts/run_heldout.py -> outputs/evaluation/heldout,SC1 target 70 %; ground truth from EgoLife captions
+Held-out,Held-out object remembered at all (presence recall),13,18,0.722,0.491,0.875,,reported,yes,scripts/run_heldout.py -> outputs/evaluation/heldout,
+Held-out,Held-out honest 'not seen' on never-mentioned objects,19,29,0.655,0.473,0.801,,reported,yes,scripts/run_heldout.py -> outputs/evaluation/heldout,caption absence is not proof of visual absence
+Development,"Detection F1 (SAM3, 10 hand-labelled frames, 5 videos)",,,,,,0.8,see report,no,docs/detection_benchmark.md,"0.721 reported; n is frames/boxes, see report"
+Development,Room segmentation accuracy (7 datasets),,,,,,0.9,see report,no,docs/backbone_decision_matrix.md,0.920 reported
+Development,Room-change F1 (7 datasets),,,,,,0.7,see report,no,docs/backbone_decision_matrix.md,0.714 reported
+Development,Room typing accuracy (7 datasets),4,7,0.571,0.25,0.842,0.9,FAIL,no,docs/backbone_decision_matrix.md,0.571 reported; tuned and measured on the same datasets
+Development,"Withhold F1, confidence calibration (EgoLife JAKE)",,,,,,,see report,no,docs/confidence_calibration_report.md,0.938 reported
+Development,"Temporal: time correct, T4 oracle",6,6,1.0,0.61,1.0,0.6,PASS,no,docs/temporal_report.md,n=6 is too small to clear the bar with confidence
+Development,Evidence coverage on non-abstaining answers,,,,,,1.0,see report,no,docs/evidence_coverage_report.md,100 % reported across six datasets

@@ -1,0 +1,13 @@
+{
+  "segments_done": 60,
+  "segments_total": 60,
+  "gpu_hours": 3.783,
+  "usd_gpu_floor": 3.03,
+  "usd_estimate_with_overhead": 4.54,
+  "usd_projected_total": 4.54,
+  "stage_hours": {
+    "detect_and_lift": 1.282,
+    "preprocess": 1.033,
+    "vggt": 2.501
+  }
+}

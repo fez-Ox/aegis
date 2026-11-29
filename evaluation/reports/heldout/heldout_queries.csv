@@ -1,0 +1,48 @@
+wearer,day,id,item,kind,expected,found,answer_anchor,answer_room,correct,caption
+A2_ALICE,3,bottle_d3,bottle,where,Kitchen,yes,Desk #4,Room #2,no,Violet拿着饮料瓶放到了厨房里
+A2_ALICE,3,cell_phone_d3,cell phone,where,table / desk / dining table / coffee table,yes,Desk #4,Room #2,yes,我将手机放在桌子上
+A2_ALICE,3,charger_d3,charger,where,table / desk / dining table / coffee table,no,,,no,我把充电宝放在了桌子上
+A2_ALICE,3,keys_absent_d3,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A2_ALICE,3,medicine_absent_d3,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A2_ALICE,3,wallet_absent_d3,wallet,abstain,not seen,yes,Desk #4,Room #2,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A2_ALICE,6,keys_absent_d6,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A2_ALICE,6,medicine_absent_d6,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A2_ALICE,6,wallet_absent_d6,wallet,abstain,not seen,yes,Bed #2,Room #3,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A3_TASHA,3,keys_absent_d3,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A3_TASHA,3,laptop_d3,laptop,where,bed,yes,Dining Table #1,Room #1,no,我拿起电脑放在床上
+A3_TASHA,3,medicine_absent_d3,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A3_TASHA,3,paper_d3,paper,where,table / desk / dining table / coffee table,no,,,no,Lucy递给我一张纸放到桌子上
+A3_TASHA,3,wallet_absent_d3,wallet,abstain,not seen,yes,Desk #2,Room #1,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A3_TASHA,6,keys_absent_d6,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A3_TASHA,6,medicine_absent_d6,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A3_TASHA,6,mug_d6,mug,where,table / desk / dining table / coffee table,yes,Desk #2,Room #1,yes,然后我把杯子放到了桌子上
+A3_TASHA,6,wallet_absent_d6,wallet,abstain,not seen,yes,Chair #16,Room #1,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A4_LUCIA,3,box_d3,box,where,table / desk / dining table / coffee table,yes,Desk #1,Room #1,yes,把盒子放在了桌子上面
+A4_LUCIA,3,cell_phone_d3,cell phone,where,table / desk / dining table / coffee table,yes,Dining Table #1,Room #1,yes,然后把手机放到了桌子上
+A4_LUCIA,3,charger_d3,charger,where,table / desk / dining table / coffee table,no,,,no,她把充电宝放到桌子上
+A4_LUCIA,3,medicine_absent_d3,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A4_LUCIA,3,mug_d3,mug,where,table / desk / dining table / coffee table,yes,Desk #1,Room #1,yes,又把杯子放到了桌子上
+A4_LUCIA,3,wallet_absent_d3,wallet,abstain,not seen,yes,Desk #1,Room #1,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A4_LUCIA,6,cell_phone_d6,cell phone,where,table / desk / dining table / coffee table,yes,,Bedroom,no,我把手机放到桌子上
+A4_LUCIA,6,keys_absent_d6,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A4_LUCIA,6,medicine_absent_d6,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A4_LUCIA,6,paper_d6,paper,where,table / desk / dining table / coffee table,no,,,no,我把废纸放在桌上
+A4_LUCIA,6,wallet_absent_d6,wallet,abstain,not seen,yes,Chair #12,Living Room,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A5_KATRINA,3,bottle_d3,bottle,where,table / desk / dining table / coffee table,yes,Desk #3,Kitchen,yes,Jake把水瓶放在桌子上
+A5_KATRINA,3,keys_absent_d3,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A5_KATRINA,3,medicine_absent_d3,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A5_KATRINA,3,mug_d3,mug,where,table / desk / dining table / coffee table,yes,Desk #3,Kitchen,yes,我把另一个水杯也放在桌子上
+A5_KATRINA,3,paper_d3,paper,where,table / desk / dining table / coffee table,no,,,no,我接过Lucia的纸放在桌子上
+A5_KATRINA,3,wallet_absent_d3,wallet,abstain,not seen,yes,Chair #6,Kitchen,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A5_KATRINA,6,keys_absent_d6,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 11:00 caption hour
+A5_KATRINA,6,medicine_absent_d6,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 11:00 caption hour
+A5_KATRINA,6,wallet_absent_d6,wallet,abstain,not seen,yes,Desk #8,Living Room,no,zero mentions of 钱包 in the whole 11:00 caption hour
+A6_SHURE,3,cell_phone_d3,cell phone,where,table / desk / dining table / coffee table,yes,Desk #7,Living Room,yes,我将手机放在桌上
+A6_SHURE,3,keys_absent_d3,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A6_SHURE,3,medicine_absent_d3,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A6_SHURE,3,wallet_absent_d3,wallet,abstain,not seen,yes,Chair #13,Living Room,no,zero mentions of 钱包 in the whole 12:00 caption hour
+A6_SHURE,6,bottle_d6,bottle,where,table / desk / dining table / coffee table,yes,Bed #9,Living Room,no,我把瓶子放到桌子上
+A6_SHURE,6,keys_absent_d6,keys,abstain,not seen,no,,,yes,zero mentions of 钥匙 in the whole 12:00 caption hour
+A6_SHURE,6,laptop_d6,laptop,where,table / desk / dining table / coffee table,yes,,Living Room,no,我把电脑放到桌子上
+A6_SHURE,6,medicine_absent_d6,medicine,abstain,not seen,no,,,yes,zero mentions of 药 in the whole 12:00 caption hour
+A6_SHURE,6,wallet_absent_d6,wallet,abstain,not seen,yes,Desk #7,Living Room,no,zero mentions of 钱包 in the whole 12:00 caption hour
