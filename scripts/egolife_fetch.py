@@ -24,6 +24,7 @@ import httpx
 from aegis.core.timeutil import to_utc_iso
 from aegis.evaluation.egolife import (
     Clip,
+    caption_dir,
     dataset_id,
     group_segments,
     parse_clip,
@@ -152,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     # The dense captions for the processed hour are the query bank's ground
     # truth. They are tiny (~100 KB/day) and make the selection rule auditable.
     hour = args.start.split(":")[0]
-    cap_dir = Path("outputs/evaluation/egolife/captions")
+    cap_dir = caption_dir(args.participant)
     cap_dir.mkdir(parents=True, exist_ok=True)
     with httpx.Client(follow_redirects=True, timeout=60) as client:
         for day in days:
@@ -185,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 payload = [
                     {
-                        "dataset_id": dataset_id(day, index),
+                        "dataset_id": dataset_id(day, index, args.participant),
                         "clips": [clip.path for clip in group],
                         "recorded_at": to_utc_iso(
                             segment_start(day, group[0].stamp, args.base_date)
@@ -216,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
                 f"-> {len(segments)} segments"
             )
             for index, segment in enumerate(segments):
-                name = dataset_id(day, index)
+                name = dataset_id(day, index, args.participant)
                 start = segment_start(day, segment[0].stamp, args.base_date)
                 video = args.out / name / "video.mp4"
                 size_mb = sum(clip.size_bytes for clip in segment) / 1048576

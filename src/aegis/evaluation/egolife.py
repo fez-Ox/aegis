@@ -136,10 +136,26 @@ def group_segments(
     return [buckets[key] for key in sorted(buckets) if len(buckets[key]) >= min_clips]
 
 
-def dataset_id(day: int, segment: int) -> str:
-    """Stable dataset id for one segment; also the Modal Volume prefix."""
+DEFAULT_PARTICIPANT = "A1_JAKE"
 
-    return f"egolife_d{day}_s{segment:02d}"
+
+def dataset_id(day: int, segment: int, participant: str = DEFAULT_PARTICIPANT) -> str:
+    """Stable dataset id for one segment; also the Modal Volume prefix.
+
+    A1_JAKE keeps the original unprefixed ids so existing stores and reports
+    still resolve; every other wearer is prefixed so segments never collide.
+    """
+
+    if participant == DEFAULT_PARTICIPANT:
+        return f"egolife_d{day}_s{segment:02d}"
+    return f"egolife_{participant.lower()}_d{day}_s{segment:02d}"
+
+
+def caption_dir(participant: str = DEFAULT_PARTICIPANT) -> Path:
+    """Where a wearer's dense-caption SRTs are cached (A1_JAKE keeps the root)."""
+
+    root = Path("outputs/evaluation/egolife/captions")
+    return root if participant == DEFAULT_PARTICIPANT else root / participant
 
 
 def segment_start(day: int, first_stamp: str, base_date: str) -> datetime:

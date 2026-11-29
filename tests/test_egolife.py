@@ -11,6 +11,7 @@ from aegis.core.config import load_config
 from aegis.evaluation.egolife import (
     Clip,
     Query,
+    caption_dir,
     dataset_id,
     find_state,
     group_segments,
@@ -89,6 +90,21 @@ def test_group_segments_keeps_buckets_at_the_minimum() -> None:
 
 def test_dataset_id_is_stable_and_zero_padded() -> None:
     assert dataset_id(3, 7) == "egolife_d3_s07"
+
+
+def test_dataset_id_prefixes_other_wearers_so_segments_never_collide() -> None:
+    assert dataset_id(3, 7, "A1_JAKE") == "egolife_d3_s07"
+    ids = {dataset_id(3, 0, p) for p in ("A2_ALICE", "A5_KATRINA", "A1_JAKE")}
+    assert ids == {
+        "egolife_a2_alice_d3_s00",
+        "egolife_a5_katrina_d3_s00",
+        "egolife_d3_s00",
+    }
+
+
+def test_caption_dir_is_per_wearer() -> None:
+    assert caption_dir().name == "captions"
+    assert caption_dir("A3_TASHA").parts[-2:] == ("captions", "A3_TASHA")
 
 
 def test_segment_start_uses_the_first_clip() -> None:

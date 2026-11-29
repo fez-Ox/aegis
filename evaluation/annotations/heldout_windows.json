@@ -1,0 +1,452 @@
+{
+  "rule": "wearers A2-A6, days 3,6, 30-min window on the hour closest to 12:00 with captions and all segments filled; chosen before inspecting content",
+  "minutes": 30,
+  "segment_minutes": 5,
+  "windows": [
+    {
+      "wearer": "A2_ALICE",
+      "day": 3,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a2_alice_d3_s00",
+          "clips": 10,
+          "bytes": 149876995
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d3_s01",
+          "clips": 10,
+          "bytes": 134119802
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d3_s02",
+          "clips": 10,
+          "bytes": 161460821
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d3_s03",
+          "clips": 10,
+          "bytes": 125668798
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d3_s04",
+          "clips": 10,
+          "bytes": 113215885
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d3_s05",
+          "clips": 10,
+          "bytes": 113451329
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A2_ALICE",
+      "day": 6,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a2_alice_d6_s00",
+          "clips": 10,
+          "bytes": 150884017
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d6_s01",
+          "clips": 10,
+          "bytes": 116525614
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d6_s02",
+          "clips": 10,
+          "bytes": 158761449
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d6_s03",
+          "clips": 10,
+          "bytes": 158823015
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d6_s04",
+          "clips": 10,
+          "bytes": 135208484
+        },
+        {
+          "dataset_id": "egolife_a2_alice_d6_s05",
+          "clips": 10,
+          "bytes": 147275807
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A3_TASHA",
+      "day": 3,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s00",
+          "clips": 10,
+          "bytes": 148205848
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s01",
+          "clips": 10,
+          "bytes": 142507505
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s02",
+          "clips": 10,
+          "bytes": 157155660
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s03",
+          "clips": 10,
+          "bytes": 114000167
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s04",
+          "clips": 10,
+          "bytes": 140544463
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d3_s05",
+          "clips": 10,
+          "bytes": 123425209
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A3_TASHA",
+      "day": 6,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s00",
+          "clips": 10,
+          "bytes": 181642607
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s01",
+          "clips": 10,
+          "bytes": 164819216
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s02",
+          "clips": 10,
+          "bytes": 152539405
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s03",
+          "clips": 10,
+          "bytes": 144163205
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s04",
+          "clips": 10,
+          "bytes": 153608001
+        },
+        {
+          "dataset_id": "egolife_a3_tasha_d6_s05",
+          "clips": 10,
+          "bytes": 166876339
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A4_LUCIA",
+      "day": 3,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s00",
+          "clips": 10,
+          "bytes": 149055176
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s01",
+          "clips": 10,
+          "bytes": 131835624
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s02",
+          "clips": 10,
+          "bytes": 161044197
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s03",
+          "clips": 10,
+          "bytes": 160801928
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s04",
+          "clips": 10,
+          "bytes": 140635792
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d3_s05",
+          "clips": 10,
+          "bytes": 134748054
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A4_LUCIA",
+      "day": 6,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s00",
+          "clips": 10,
+          "bytes": 133386844
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s01",
+          "clips": 10,
+          "bytes": 101462076
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s02",
+          "clips": 10,
+          "bytes": 130537766
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s03",
+          "clips": 10,
+          "bytes": 164388432
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s04",
+          "clips": 10,
+          "bytes": 149491294
+        },
+        {
+          "dataset_id": "egolife_a4_lucia_d6_s05",
+          "clips": 10,
+          "bytes": 141746906
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A5_KATRINA",
+      "day": 3,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s00",
+          "clips": 10,
+          "bytes": 143187599
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s01",
+          "clips": 10,
+          "bytes": 129108733
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s02",
+          "clips": 10,
+          "bytes": 154061344
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s03",
+          "clips": 10,
+          "bytes": 138932115
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s04",
+          "clips": 10,
+          "bytes": 117212296
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d3_s05",
+          "clips": 10,
+          "bytes": 118142551
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A5_KATRINA",
+      "day": 6,
+      "start": "11:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s00",
+          "clips": 10,
+          "bytes": 146280095
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s01",
+          "clips": 10,
+          "bytes": 136752134
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s02",
+          "clips": 10,
+          "bytes": 160973864
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s03",
+          "clips": 10,
+          "bytes": 122027484
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s04",
+          "clips": 10,
+          "bytes": 144637626
+        },
+        {
+          "dataset_id": "egolife_a5_katrina_d6_s05",
+          "clips": 6,
+          "bytes": 72600332
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": false,
+          "segments": 0
+        },
+        {
+          "start": "11:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A6_SHURE",
+      "day": 3,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a6_shure_d3_s00",
+          "clips": 10,
+          "bytes": 142090659
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d3_s01",
+          "clips": 10,
+          "bytes": 129516307
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d3_s02",
+          "clips": 10,
+          "bytes": 153988557
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d3_s03",
+          "clips": 10,
+          "bytes": 149660855
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d3_s04",
+          "clips": 10,
+          "bytes": 119045304
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d3_s05",
+          "clips": 10,
+          "bytes": 124150608
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    },
+    {
+      "wearer": "A6_SHURE",
+      "day": 6,
+      "start": "12:00",
+      "segments": [
+        {
+          "dataset_id": "egolife_a6_shure_d6_s00",
+          "clips": 10,
+          "bytes": 161523354
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d6_s01",
+          "clips": 10,
+          "bytes": 163502471
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d6_s02",
+          "clips": 10,
+          "bytes": 147193045
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d6_s03",
+          "clips": 10,
+          "bytes": 132400936
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d6_s04",
+          "clips": 10,
+          "bytes": 127939739
+        },
+        {
+          "dataset_id": "egolife_a6_shure_d6_s05",
+          "clips": 10,
+          "bytes": 139736928
+        }
+      ],
+      "probes": [
+        {
+          "start": "12:00",
+          "captions": true,
+          "segments": 6
+        }
+      ]
+    }
+  ]
+}

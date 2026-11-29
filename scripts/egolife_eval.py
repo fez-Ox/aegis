@@ -83,7 +83,7 @@ def plan_segments(
                 (
                     day,
                     index,
-                    dataset_id(day, index),
+                    dataset_id(day, index, participant),
                     segment_start(day, segment[0].stamp, args.base_date),
                     len(segment),
                 )
@@ -416,7 +416,10 @@ def main(argv: list[str] | None = None) -> int:
         "days": [],
         "queries": bool(queries),
         "bank_sha256": bank_hash,
-        "ground_truth": "EgoLife DenseCaption SRT, 12:00 hour, A1_JAKE DAY1-7",
+        "ground_truth": (
+            f"EgoLife DenseCaption SRT, {args.start} window, "
+            f"{args.participant} DAY{args.days}"
+        ),
         "coverage": {
             str(day): {
                 "segments": sum(1 for item in plan if item[0] == day),
