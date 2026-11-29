@@ -63,8 +63,11 @@ def run_wearer(wearer: str, windows: list[dict], args: argparse.Namespace) -> st
     log = OUT / f"{wearer}.log"
     log.parent.mkdir(parents=True, exist_ok=True)
     with log.open("a", encoding="utf-8") as handle:
-        for window in sorted(windows, key=lambda item: item["day"]):
+        ordered = sorted(windows, key=lambda item: item["day"])
+        for position, window in enumerate(ordered):
             command = commands(window, args)
+            if args.replay and position > 0:
+                command.append("--keep-store")  # day 6 sees day 3's memory
             handle.write("$ " + " ".join(command) + "\n")
             handle.flush()
             result = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT)

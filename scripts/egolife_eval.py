@@ -342,6 +342,12 @@ def main(argv: list[str] | None = None) -> int:
         help="re-ingest downloaded graphs into a fresh store and score, no Modal",
     )
     parser.add_argument(
+        "--keep-store",
+        action="store_true",
+        help="with --replay: add to the existing replay store instead of resetting it "
+        "(replay a later window on top of an earlier one)",
+    )
+    parser.add_argument(
         "--rescore",
         action="store_true",
         help="score an existing store as-of each query time; no ingest, no Modal",
@@ -398,7 +404,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.replay:
         fresh = home_dir(active_home, config.memory.store_root)
-        if fresh.exists():
+        if fresh.exists() and not args.keep_store:
             shutil.rmtree(fresh)
         print(f"replaying {len(plan)} graphs into {active_home}")
 
@@ -482,6 +488,10 @@ def main(argv: list[str] | None = None) -> int:
                     "--home-id",
                     home_id,
                 ]
+                # run_pipeline keeps artifacts on the volume unless --download
+                # is passed, and only ingests what it downloads; without this the
+                # home store stays empty and every query scores as "not found".
+                command.append("--download")
                 if args.no_upload:
                     command.append("--no-upload")
                 else:
