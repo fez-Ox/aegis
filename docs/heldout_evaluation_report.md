@@ -64,3 +64,99 @@ fires on small dark rectangles (phones, card holders) as "wallet".
   (`f647474`).
 - `egolife_eval` reports $0 cost under `--no-upload`; `heldout_cost.py` reads
   the real stage times from the volume.
+
+---
+
+# v2: days 2 and 5 added, scored through the real ask route
+
+**Finding.** With four days per wearer (20 windows, 10 h of footage, 208
+questions), Aegis's memory holds the right place for 19 of 43 objects (0.44,
+CI 0.30–0.59) but the app tells the user the right place for only 8 (0.19,
+CI 0.10–0.33): the confidence gate withholds most correct memories. It says
+"not seen" correctly for 86 of 97 never-mentioned objects (PASS), remembers 22
+of 25 objects a day later, and loses nothing when old days are compacted.
+
+## What changed from v1
+- **More data, frozen first.** Days 2 and 5 chosen by the v1 rule
+  (`heldout_windows_v2.json`); 25 new placements accepted and 29 rejected with
+  reasons in `curation_v2.json`; banks committed with SHA-256 (`9c00bf5`)
+  before any v2 run. v1 banks are byte-identical.
+- **Scored as a user sees it.** Every question goes through `/api/v1/ask`
+  with `as_of` = the question time (`scripts/heldout_score.py`). "Memory
+  accuracy" keeps the v1 metric for comparison.
+- **Scorer validated.** On v1 stores it reproduces the v1 report exactly
+  (memory 8/18, not-seen 19/29).
+- **New question types.** "When did I last see X?" (E2) and "where is X?" one
+  day later (E10 persistence, AC-28 freshness).
+
+## Results (YOLOE, `evaluation/reports/heldout_v2/yoloe/metrics.csv`)
+
+| Eval | Metric | k/n | Value | 95 % CI | Target | Verdict |
+|---|---|---|---|---|---|---|
+| E1 | "Where": answer the app gives | 8/43 | 0.19 | 0.10–0.33 | 0.70 | FAIL |
+| E1 | "Where": memory's best state (v1 metric) | 19/43 | 0.44 | 0.30–0.59 | 0.70 | FAIL |
+| E1 | Recall@3 (production ranker) / MRR | 30/43 | 0.70 / 0.56 | 0.55–0.81 | — | — |
+| E2 | "When" within 2 min of placement (pre-registered) | 3/43 | 0.07 | 0.02–0.19 | 0.60 | FAIL |
+| E2 | … answered time between placement and question (post hoc) | 35/43 | 0.81 | 0.67–0.90 | — | — |
+| E3 | Evidence on every non-abstaining answer | 28/28 | 1.00 | 0.88–1.00 | 1.00 | PASS |
+| E4 | Correct "not seen" | 86/97 | 0.89 | 0.81–0.94 | 0.80 | PASS |
+| E4 | False-found rate | 11/97 | 0.11 | 0.07–0.19 | ≤ 0.05 | FAIL |
+| E4 | False-not-found rate | 26/43 | 0.60 | 0.46–0.74 | — | — |
+| E4 | Wrong direct answers (false confidence) | 9/17 | 0.53 | 0.31–0.74 | — | — |
+| E4 | Stale sighting presented as current (AC-28) | 2/25 | 0.08 | 0.02–0.25 | 0 | FAIL |
+| E4 | Expected calibration error, direct answers (n = 17) | — | 0.38 | — | — | — |
+| E5 | Compaction drop, memory / answer (11/34, 5/34 before and after) | — | 0 / 0 pts | — | ≤ 15 | PASS |
+| E6 | Server latency p95 (in-process ask route, n = 208) | — | 160 ms | — | < 500 ms | PASS |
+| E10 | Still remembered one day later | 22/25 | 0.88 | 0.70–0.96 | — | — |
+| E11 | Sessions leaked across wearers | 0/120 | 0 | — | 0 | PASS |
+| E13 | Store size per hour of capture | — | 1.84 MB | — | — | — |
+
+Server latency mean 88.5 ms, SD 40.9 ms (MemPal reports end-to-end mean
+2.17 s; ours excludes network and the phone, so the two are not comparable
+until E6 end-to-end is measured).
+
+Failure taxonomy (where + not-seen, 51 failures): WITHHELD 11, FALSE_FOUND 11,
+WRONG_ANCHOR 9, MISS_DET 8, FALSE_NOT_FOUND 7.
+
+## What the numbers say
+1. **The confidence gate is the biggest single loss.** In 11 of 19 cases
+   where memory held the right place, the app answered "I'm not confident
+   enough" (`WITHHELD`). The calibration (`reasoning.calibrated_confidence`)
+   multiplies by an identity factor of 0 unless the object–anchor relation is
+   "certain", which is rare on this fisheye footage. This is held-out data, so
+   it is reported, not tuned; any change must be re-tested on new data.
+2. **Detection still limits memory.** 8 objects were never stored
+   (`MISS_DET`); 11 "not seen" objects were invented (`FALSE_FOUND`), mostly
+   wallets, as in v1.
+3. **"When" answers last-seen, not put-down.** The engine reports when the
+   object was last seen; the pre-registered question measured the placement
+   moment. 35 of 43 answered times fall between placement and question, so
+   the engine is consistent but answers a different question.
+4. **Persistence works, freshness mostly works.** 22 of 25 objects are still
+   in memory a day later; 2 answers gave an old sighting without its time.
+5. **Cited evidence is the latest sighting, not the placement.** 0 of 17
+   cited crops are within 60 s of the placement caption; the crop shows where
+   the object was last seen, which is what the answer claims.
+
+## Bugs found while running v2
+- `HomeStore.states_as_of` filters state runs by start time only, so a run
+  that continues onto a later day leaks that later sighting into an earlier
+  "as of" view. The evaluation scores each day against a snapshot taken right
+  after that day (`run_heldout.snapshot`); the store itself still needs the fix
+  (clip `end_at`/`last_seen` to the cutoff).
+- The pipeline deletes per-frame pointmaps after detection unless
+  `vggt.keep_pointmaps` is set, so detect-only reruns on stored geometry are
+  impossible; a second detector arm must rerun VGGT.
+- The public VGGT mirror (`wincentIsMe/VGGT-Omega`, sha256 `6742f744…`) is not
+  byte-identical to the official checkpoint (`c02da418…`). Every Aegis run so
+  far used the mirror.
+
+## Not run
+- **SAM3 arm:** plumbing done (`--arm sam3`, videos cloned, VGGT pinned to the
+  same mirror); HF access is now approved, but updating the Modal secret needs
+  the owner. Estimated $8–12.
+- **Human or hardware:** E7 rooms, E8 detection boxes, E3 evidence review, E6
+  end-to-end latency, E9, E12, E14–E16, E19.
+
+v1 numbers in the first half of this report are as originally reported; with
+day-2 memory in front of day 3, the v1 days now score 7/18 on memory accuracy.
