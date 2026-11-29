@@ -65,6 +65,556 @@
    "note": "",
    "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s00.jpg",
    "duration": 300.6
+  },
+  "egolife_a2_alice_d3_s01": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s01.jpg",
+   "duration": 300.8
+  },
+  "egolife_a3_tasha_d3_s01": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s01.jpg",
+   "duration": 300.8
+  },
+  "egolife_a3_tasha_d3_s02": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s02.jpg",
+   "duration": 300.6
+  },
+  "egolife_a3_tasha_d3_s03": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s03.jpg",
+   "duration": 135.2
+  },
+  "egolife_a4_lucia_d3_s01": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s01.jpg",
+   "duration": 300.6
+  },
+  "egolife_a4_lucia_d3_s02": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d3_s03": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s01": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s01.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d3_s01": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s01.jpg",
+   "duration": 300.6
+  },
+  "egolife_a2_alice_d3_s02": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s02.jpg",
+   "duration": 300.6
+  },
+  "egolife_a2_alice_d3_s03": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s03.jpg",
+   "duration": 249.2
+  },
+  "egolife_a3_tasha_d3_s04": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d3_s05": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s05.jpg",
+   "duration": 300.6
+  },
+  "egolife_a3_tasha_d6_s00": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d3_s04": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s04.jpg",
+   "duration": 300.6
+  },
+  "egolife_a4_lucia_d3_s05": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s02": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s03": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d3_s02": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d3_s03": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d3_s04": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a2_alice_d3_s04": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s04.jpg",
+   "duration": 300.6
+  },
+  "egolife_a2_alice_d3_s05": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a2_alice_d6_s00": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a2_alice_d6_s01": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s01.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d6_s01": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s01.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d6_s02": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d6_s03": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s00": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s01": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s01.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s02": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s03": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s04": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s05": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s00": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s01": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s01.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d3_s05": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d6_s00": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d6_s01": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s01.jpg",
+   "duration": 300.6
+  },
+  "egolife_a6_shure_d6_s02": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s02.jpg",
+   "duration": 149.6
+  },
+  "egolife_a2_alice_d6_s02": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d6_s04": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a3_tasha_d6_s05": {
+   "wearer": "A3_TASHA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d6_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s04": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a4_lucia_d6_s05": {
+   "wearer": "A4_LUCIA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d6_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s02": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s02.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s03": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s04": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d6_s03": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d6_s04": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a6_shure_d6_s05": {
+   "wearer": "A6_SHURE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d6_s05.jpg",
+   "duration": 300.6
+  },
+  "egolife_a2_alice_d6_s03": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s03.jpg",
+   "duration": 300.4
+  },
+  "egolife_a2_alice_d6_s04": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s04.jpg",
+   "duration": 300.4
+  },
+  "egolife_a2_alice_d6_s05": {
+   "wearer": "A2_ALICE",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d6_s05.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d6_s05": {
+   "wearer": "A5_KATRINA",
+   "day": 6,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d6_s05.jpg",
+   "duration": 157.4
   }
  }
 }
