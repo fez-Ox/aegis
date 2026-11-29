@@ -82,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--execute", action="store_true", help="run on Modal GPU")
     mode.add_argument("--replay", action="store_true", help="re-ingest stored graphs")
     parser.add_argument("--wearers", default=None, help="comma list, default all")
+    parser.add_argument("--days", default=None, help="comma list of days, default all")
     parser.add_argument(
         "--cleanup",
         action="store_true",
@@ -93,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     by_wearer: dict[str, list[dict]] = {}
     for window in plan["windows"]:
         if window["start"] is None:
+            continue
+        if args.days and str(window["day"]) not in args.days.split(","):
             continue
         by_wearer.setdefault(window["wearer"], []).append(window)
     if args.wearers:
