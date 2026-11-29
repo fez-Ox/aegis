@@ -1,0 +1,70 @@
+{
+ "_instructions": [
+  "Fill by looking ONLY at the contact sheet (or the video), never at Aegis output. Times are seconds from segment start; intervals are half-open [start, end).",
+  "rooms: [{name, intervals: [[start, end], ...]}]; transitions: [seconds, ...] where the wearer enters a new room.",
+  "Use one of room_names. If unsure, give the best guess and say so in note. Set status to LABELLED and put your initials in labeller."
+ ],
+ "room_names": [
+  "Living Room",
+  "Kitchen",
+  "Dining Room",
+  "Bedroom",
+  "Bathroom",
+  "Hallway",
+  "Stairs",
+  "Outdoor"
+ ],
+ "labeller": "",
+ "datasets": {
+  "egolife_a2_alice_d3_s00": {
+   "wearer": "A2_ALICE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a2_alice_d3_s00.jpg",
+   "duration": 300.6
+  },
+  "egolife_a3_tasha_d3_s00": {
+   "wearer": "A3_TASHA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a3_tasha_d3_s00.jpg",
+   "duration": 300.8
+  },
+  "egolife_a4_lucia_d3_s00": {
+   "wearer": "A4_LUCIA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a4_lucia_d3_s00.jpg",
+   "duration": 300.4
+  },
+  "egolife_a5_katrina_d3_s00": {
+   "wearer": "A5_KATRINA",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a5_katrina_d3_s00.jpg",
+   "duration": 300.6
+  },
+  "egolife_a6_shure_d3_s00": {
+   "wearer": "A6_SHURE",
+   "day": 3,
+   "status": "UNLABELLED",
+   "rooms": [],
+   "transitions": [],
+   "note": "",
+   "contact_sheet": "outputs/evaluation/heldout/contact_sheets/egolife_a6_shure_d3_s00.jpg",
+   "duration": 300.6
+  }
+ }
+}
