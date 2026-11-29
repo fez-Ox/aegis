@@ -1,11 +1,13 @@
 """Clone finished held-out segments for a second detector arm, on the volume.
 
-Copies ``frames/``, ``metadata.json``, ``source_metadata.json`` and
-``outputs/geometry/`` from ``<id>`` to ``<id><suffix>`` inside the Modal
-volume (server side, nothing downloaded). The arm then runs only the
-``detect`` stage, so both detectors see identical frames and geometry and VGGT
-is not paid twice. Never deletes or overwrites: a clone that already has
-geometry is skipped.
+Copies ``video.mp4`` and ``source_metadata.json`` from ``<id>`` to
+``<id><suffix>`` inside the Modal volume (server side, nothing downloaded).
+The arm then runs the full pipeline on the same video. Detect-only reuse of the
+first arm's geometry is not possible: the pipeline deletes per-frame pointmaps
+after detection unless ``vggt.keep_pointmaps`` is set, and the frozen configs
+do not set it. VGGT is feed-forward, so the recomputed geometry matches up to
+GPU numerics. Never deletes or overwrites: a clone that has its video is
+skipped.
 
     uv run python scripts/heldout_clone_geometry.py --suffix _sam3 [--only <id>]
 """
@@ -19,7 +21,7 @@ from pathlib import Path
 
 PLAN = Path("evaluation/annotations/heldout_windows_v2.json")
 VOLUME = "aegis-poc-data"
-ITEMS = ("frames", "metadata.json", "source_metadata.json", "outputs/geometry")
+ITEMS = ("video.mp4", "source_metadata.json")
 
 
 def exists(volume, path: str) -> bool:
@@ -27,6 +29,14 @@ def exists(volume, path: str) -> bool:
         volume.listdir(path)
         return True
     except Exception:  # noqa: BLE001 - not there
+        return False
+
+
+def file_exists(volume, path: str) -> bool:
+    folder, name = path.rsplit("/", 1)
+    try:
+        return any(e.path.endswith("/" + name) for e in volume.listdir(folder))
+    except Exception:  # noqa: BLE001 - folder missing
         return False
 
 
@@ -39,7 +49,7 @@ def clone(volume, name: str, target: str) -> None:
 
     groups: dict[str, list[str]] = {}
     for item in ITEMS:
-        if item.endswith(".json"):
+        if "." in item:
             groups.setdefault(target, []).append(f"{name}/{item}")
             continue
         for entry in volume.listdir(f"{name}/{item}", recursive=True):
@@ -48,8 +58,7 @@ def clone(volume, name: str, target: str) -> None:
             rel = entry.path[len(name) + 1 :]
             folder = f"{target}/{rel.rsplit('/', 1)[0]}"
             groups.setdefault(folder, []).append(entry.path)
-    # Geometry last, so its presence marks a complete clone.
-    for folder in sorted(groups, key=lambda f: "outputs/geometry" in f):
+    for folder in groups:
         files = groups[folder]
         # A file-to-file copy creates the folder; batches then need it to exist.
         first, rest = files[0], files[1:]
@@ -76,16 +85,16 @@ def main(argv: list[str] | None = None) -> int:
     done, skipped, waiting = 0, 0, []
     for name in names:
         target = name + args.suffix
-        if exists(volume, f"{target}/outputs/geometry"):
+        if file_exists(volume, f"{target}/video.mp4"):
             skipped += 1
             continue
-        if not exists(volume, f"{name}/outputs/geometry"):
+        if not file_exists(volume, f"{name}/video.mp4"):
             waiting.append(name)
             continue
         clone(volume, name, target)
         done += 1
         print(f"cloned {name} -> {target}", flush=True)
-    print(f"cloned {done}; already {skipped}; waiting on geometry {len(waiting)}")
+    print(f"cloned {done}; already {skipped}; source video missing {len(waiting)}")
     return 0
 
 

@@ -8,10 +8,9 @@ wearer's windows run in day order so later days see earlier memory.
 ``heldout/``); ``v2`` = days 2, 3, 5, 6 (``heldout_windows_v2.json``, banks in
 ``heldout_v2/``). v1 outputs are never overwritten by v2.
 
-``--arm``: ``yoloe`` runs ``config/egolife.yaml`` end to end; ``sam3`` runs the
-pre-registered ``config/heldout_sam3.yaml`` detect stage only, on segments
-cloned with ``heldout_clone_geometry.py`` (``<id>_sam3``), so both arms share
-identical frames and geometry.
+``--arm``: ``yoloe`` runs ``config/egolife.yaml``; ``sam3`` runs the
+pre-registered ``config/heldout_sam3.yaml``, both end to end, the SAM3 arm on
+the same videos cloned with ``heldout_clone_geometry.py`` (``<id>_sam3``).
 
     uv run python scripts/run_heldout.py                                 # plan only
     uv run python scripts/run_heldout.py --execute --days 2,5            # YOLOE, GPU
@@ -44,7 +43,7 @@ VERSIONS = {
 }
 ARMS = {
     "yoloe": {"config": "config/egolife.yaml", "suffix": "", "stage": "full"},
-    "sam3": {"config": "config/heldout_sam3.yaml", "suffix": "_sam3", "stage": "detect"},
+    "sam3": {"config": "config/heldout_sam3.yaml", "suffix": "_sam3", "stage": "full"},
 }
 
 
