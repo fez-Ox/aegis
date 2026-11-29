@@ -1,0 +1,148 @@
+{
+ "_instructions": [
+  "Held-out bank. Ground truth comes only from lmms-lab/EgoLife DenseCaption SRTs, never from Aegis output.",
+  "Rule (same as the A1_JAKE bank): a caption places a vocabulary object at a named place, and no later caption in the 30-min window places it anywhere else (named places outside the vocabulary, e.g. pocket or box, also invalidate). Placement-free mentions do not invalidate.",
+  "expect_present=false queries: the object is never mentioned in the whole caption hour. Caption absence is not proof of visual absence.",
+  "Frozen before any pipeline output exists for these segments; see SHA256SUMS."
+ ],
+ "wearer": "A4_LUCIA",
+ "ground_truth_source": "lmms-lab/EgoLife EgoLifeCap/DenseCaption/A4_LUCIA",
+ "queries": [
+  {
+   "id": "mug_d3",
+   "item": "mug",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:28:12+00:00",
+   "note": "又把杯子放到了桌子上 (DAY3 12:28:12); many cups; every named placement is the table"
+  },
+  {
+   "id": "box_d3",
+   "item": "box",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:29:45+00:00",
+   "note": "把盒子放在了桌子上面 (DAY3 12:29:45); black box, also 12:14:45 and 12:16:01"
+  },
+  {
+   "id": "charger_d3",
+   "item": "charger",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:17:27+00:00",
+   "note": "她把充电宝放到桌子上 (DAY3 12:17:27); placed by another person"
+  },
+  {
+   "id": "cell_phone_d3",
+   "item": "cell phone",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:23:38+00:00",
+   "note": "然后把手机放到了桌子上 (DAY3 12:23:38); also 12:21:43, 12:22:28"
+  },
+  {
+   "id": "cell_phone_d6",
+   "item": "cell phone",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-10T12:18:00+00:00",
+   "note": "我把手机放到桌子上 (DAY6 12:18:00)"
+  },
+  {
+   "id": "paper_d6",
+   "item": "paper",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-10T12:29:15+00:00",
+   "note": "我把废纸放在桌上 (DAY6 12:29:15); waste paper"
+  },
+  {
+   "id": "wallet_absent_d3",
+   "item": "wallet",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY3)"
+  },
+  {
+   "id": "medicine_absent_d3",
+   "item": "medicine",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY3)"
+  },
+  {
+   "id": "wallet_absent_d6",
+   "item": "wallet",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY6)"
+  },
+  {
+   "id": "medicine_absent_d6",
+   "item": "medicine",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY6)"
+  },
+  {
+   "id": "keys_absent_d6",
+   "item": "keys",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 12:00 caption hour (DAY6)"
+  }
+ ]
+}

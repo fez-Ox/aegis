@@ -1,0 +1,105 @@
+{
+ "_instructions": [
+  "Held-out bank. Ground truth comes only from lmms-lab/EgoLife DenseCaption SRTs, never from Aegis output.",
+  "Rule (same as the A1_JAKE bank): a caption places a vocabulary object at a named place, and no later caption in the 30-min window places it anywhere else (named places outside the vocabulary, e.g. pocket or box, also invalidate). Placement-free mentions do not invalidate.",
+  "expect_present=false queries: the object is never mentioned in the whole caption hour. Caption absence is not proof of visual absence.",
+  "Frozen before any pipeline output exists for these segments; see SHA256SUMS."
+ ],
+ "wearer": "A3_TASHA",
+ "ground_truth_source": "lmms-lab/EgoLife EgoLifeCap/DenseCaption/A3_TASHA",
+ "queries": [
+  {
+   "id": "paper_d3",
+   "item": "paper",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:10:51+00:00",
+   "note": "Lucy递给我一张纸放到桌子上 (DAY3 12:10:51)"
+  },
+  {
+   "id": "laptop_d3",
+   "item": "laptop",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "bed"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:23:49+00:00",
+   "note": "我拿起电脑放在床上 (DAY3 12:23:49)"
+  },
+  {
+   "id": "mug_d6",
+   "item": "mug",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-10T12:24:58+00:00",
+   "note": "然后我把杯子放到了桌子上 (DAY6 12:24:58)"
+  },
+  {
+   "id": "wallet_absent_d3",
+   "item": "wallet",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY3)"
+  },
+  {
+   "id": "medicine_absent_d3",
+   "item": "medicine",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY3)"
+  },
+  {
+   "id": "keys_absent_d3",
+   "item": "keys",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 12:00 caption hour (DAY3)"
+  },
+  {
+   "id": "wallet_absent_d6",
+   "item": "wallet",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY6)"
+  },
+  {
+   "id": "medicine_absent_d6",
+   "item": "medicine",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY6)"
+  },
+  {
+   "id": "keys_absent_d6",
+   "item": "keys",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 12:00 caption hour (DAY6)"
+  }
+ ]
+}
