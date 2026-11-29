@@ -13,6 +13,7 @@ from its report and marked as not reproduced on this machine.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
@@ -236,6 +237,50 @@ def to_markdown(board: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def write_csvs(board: dict[str, Any], folder: Path) -> None:
+    """Flat files for the panel page: one row per metric, one per query."""
+
+    with (folder / "scoreboard_metrics.csv").open("w", newline="", encoding="utf-8") as fh:
+        out = csv.writer(fh)
+        out.writerow(
+            ["section", "metric", "k", "n", "value", "ci_low", "ci_high", "target",
+             "verdict", "reproduced", "source", "note"]
+        )
+        for section, key in (("Held-out", "heldout"), ("Development", "development")):
+            for row in board[key]:
+                ci = row["ci95"] or (None, None)
+                out.writerow(
+                    [section, row["metric"], row["k"] if row["n"] else "",
+                     row["n"] or "", row["value"] if row["value"] is not None else "",
+                     ci[0] if ci[0] is not None else "", ci[1] if ci[1] is not None else "",
+                     row["target"] if row["target"] is not None else "", row["verdict"],
+                     "yes" if row["reproduced"] else "no", row["source"], row["note"]]
+                )
+    rows, _ = heldout_rows()
+    with (folder / "heldout_queries.csv").open("w", newline="", encoding="utf-8") as fh:
+        out = csv.writer(fh)
+        out.writerow(
+            ["wearer", "day", "id", "item", "kind", "expected", "found", "answer_anchor",
+             "answer_room", "correct", "caption"]
+        )
+        for r in sorted(rows, key=lambda r: (r["wearer"], r["asked_day"], r["id"])):
+            q = r["query"]
+            present = q["expect_present"]
+            expected = (
+                " / ".join(q.get("expect_place") or []) or q.get("expect_room") or ""
+                if present
+                else "not seen"
+            )
+            correct = where_correct(r) if present else bool(r.get("present_ok"))
+            out.writerow(
+                [r["wearer"], r["asked_day"], r["id"], r["item"],
+                 "where" if present else "abstain", expected,
+                 "yes" if r.get("found") else "no", r.get("anchor") or "",
+                 r.get("room") or "", "yes" if correct else "no",
+                 (q.get("note") or "").split(" (DAY")[0]]
+            )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -247,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(board, indent=2) + "\n", encoding="utf-8")
     args.out.with_suffix(".md").write_text(to_markdown(board), encoding="utf-8")
+    write_csvs(board, args.out.parent)
     print(to_markdown(board))
     return 0
 
