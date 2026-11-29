@@ -121,13 +121,17 @@ WRONG_ANCHOR 9, MISS_DET 8, FALSE_NOT_FOUND 7.
 ## What the numbers say
 1. **The confidence gate is the biggest single loss.** In 11 of 19 cases
    where memory held the right place, the app answered "I'm not confident
-   enough" (`WITHHELD`). The calibration (`reasoning.calibrated_confidence`)
-   multiplies by an identity factor of 0 unless the object–anchor relation is
-   "certain", which is rare on this fisheye footage. This is held-out data, so
-   it is reported, not tuned; any change must be re-tested on new data.
+   enough" (`WITHHELD`, all 11 `low_confidence`). The calibration
+   (`reasoning.calibrated_confidence`) multiplies by an identity factor of 0
+   unless the object–anchor relation is "certain"; 8 of the 11 withheld objects
+   had `relation_certain = False`, the other 3 fell below the threshold on
+   detection confidence. This is held-out data, so it is reported, not tuned;
+   any change must be re-tested on new data.
 2. **Detection still limits memory.** 8 objects were never stored
-   (`MISS_DET`); 11 "not seen" objects were invented (`FALSE_FOUND`), mostly
-   wallets, as in v1.
+   (`MISS_DET`); 11 "not seen" objects were invented (`FALSE_FOUND`): watch 6,
+   wallet 4, remote control 1. Through the ask route the wallet false positives
+   seen in v1's memory-level score are mostly held back by the same confidence
+   gate.
 3. **"When" answers last-seen, not put-down.** The engine reports when the
    object was last seen; the pre-registered question measured the placement
    moment. 35 of 43 answered times fall between placement and question, so
