@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -58,6 +59,19 @@ def out_dir(args: argparse.Namespace) -> Path:
 
 def home_id(wearer: str, args: argparse.Namespace) -> str:
     return f"{VERSIONS[args.version]['home']}_{wearer.lower()}{arm_suffix(args.arm)}"
+
+
+def snapshot(home: str, day: int) -> None:
+    """Freeze the replay store as it stands after this window.
+
+    HomeStore.states_as_of filters state runs by start time only, so a run that
+    began earlier and continued on a later day reports that later sighting:
+    an "as of" view of a store holding later days can see the future. Scoring
+    each window against the store as it was then avoids that.
+    """
+
+    root = Path("outputs/_homes")
+    shutil.copytree(root / f"{home}_replay", root / f"{home}_replay_d{day}", dirs_exist_ok=True)
 
 
 def commands(window: dict, args: argparse.Namespace) -> list[str]:
@@ -108,6 +122,8 @@ def run_wearer(wearer: str, windows: list[dict], args: argparse.Namespace) -> st
             result = subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT)
             if result.returncode != 0:
                 return f"{wearer}: FAILED on DAY{window['day']} (see {log})"
+            if args.replay:
+                snapshot(home_id(wearer, args), window["day"])
     return f"{wearer}: ok"
 
 
