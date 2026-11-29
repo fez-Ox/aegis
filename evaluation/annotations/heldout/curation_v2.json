@@ -1,0 +1,575 @@
+{
+ "_rule": "v1 rule: a caption places a vocabulary object at a named place; the last such placement in the 30-min window is the answer; any later named placement elsewhere (inside or outside the vocabulary) rejects it; placement-free mentions do not. Tissue and bins/boxes as containers are excluded, as in v1. Decided before any v2 pipeline output existed.",
+ "accept": [
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:20:26",
+   "item": "bowl",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "Tasha拿着碗放在了桌子上",
+   "note": "several bowls; every named bowl placement in the window is the table (11:01:03, 11:17:25, 11:17:38, 11:20:14); 11:18:07 '旁边' names no place"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:06:37",
+   "item": "mug",
+   "place": [
+    "counter",
+    "kitchen counter"
+   ],
+   "room": null,
+   "caption": "然后转身把杯子放在了台子上",
+   "note": "台子 in the kitchen while cooking; 11:27:00 Lucia's cup names no place"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:14:35",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把手机又放在了桌子上",
+   "note": "later '放下手机' (11:19:37, 11:23:54) names no place"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:15:45",
+   "item": "bottle",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "然后我又转过头，把矿泉水瓶拿上来，放在了桌子上",
+   "note": ""
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 5,
+   "time": "12:12:34",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把手机放到了桌子上",
+   "note": ""
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 5,
+   "time": "12:18:22",
+   "item": "paper",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "Lucia把手上的纸放在了桌子上",
+   "note": "also wrapping paper on the table at 12:16:27"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:00:56",
+   "item": "plate",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把盘子放在桌上",
+   "note": "later lines put food or chopsticks onto the plate, not the plate elsewhere"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:13:51",
+   "item": "cooking pot",
+   "place": [
+    "stove",
+    "kitchen counter",
+    "counter"
+   ],
+   "room": null,
+   "caption": "然后把锅放在了灶台上",
+   "note": "灶台 = stove top; 11:24:27 '旁边' names no place"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:25:11",
+   "item": "mug",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把杯子放在了桌子上",
+   "note": "also 11:18:43, 11:22:32, 11:24:08"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:27:35",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把手机放下了桌面",
+   "note": "supersedes 'on the power bank' 11:22:52; 11:29:27 names no place"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:19:29",
+   "item": "bowl",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把碗放在桌子上",
+   "note": "11:19:42 'next to Alice' is person-relative, not a named place"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:27:22",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我的手机放在桌子上",
+   "note": "also 12:00:34, 12:07:06"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:24:39",
+   "item": "bottle",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我把瓶子放在桌子上",
+   "note": "also 12:20:15-12:22:38; 12:27:36 is another person, no place"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:09:03",
+   "item": "shoes",
+   "place": [
+    "bed"
+   ],
+   "room": null,
+   "caption": "把鞋子放到床底下",
+   "note": "under the bed; anchor noun is bed"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:10:06",
+   "item": "cutlery",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "Alice从袋子里拿出一双筷子扔到了桌子上",
+   "note": "placed by another person"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 2,
+   "time": "16:17:57",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "看到Katrina把手机放到桌子上",
+   "note": "placed by another person"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 5,
+   "time": "12:12:46",
+   "item": "bottle",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我看到Nicous把一瓶奶放到了桌子上",
+   "note": "also 12:01:49"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 2,
+   "time": "11:18:57",
+   "item": "cutlery",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我转身将筷子放到桌子上",
+   "note": ""
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:06:03",
+   "item": "bowl",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我将碗碟放在桌上",
+   "note": "碗碟 = bowls and plates"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:06:03",
+   "item": "plate",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我将碗碟放在桌上",
+   "note": "碗碟 = bowls and plates"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:08:22",
+   "item": "glasses",
+   "place": [
+    "dining table",
+    "table",
+    "desk"
+   ],
+   "room": null,
+   "caption": "我将眼镜放在了餐桌的另一侧",
+   "note": "the wearer's own glasses"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:08:36",
+   "item": "food",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我将外卖也放在桌上",
+   "note": "takeaway food"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:08:52",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "我将手机放在桌上",
+   "note": "12:08:48 '放下了手机' names no place"
+  },
+  {
+   "wearer": "A6_SHURE",
+   "day": 5,
+   "time": "15:05:46",
+   "item": "cell phone",
+   "place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "room": null,
+   "caption": "有人把手机放到桌上",
+   "note": "placed by another person; 15:27:47 names no place"
+  },
+  {
+   "wearer": "A6_SHURE",
+   "day": 5,
+   "time": "15:19:18",
+   "item": "laptop",
+   "place": [
+    "bed"
+   ],
+   "room": null,
+   "caption": "我把电脑放到床上",
+   "note": ""
+  }
+ ],
+ "reject": [
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:00:34",
+   "caption": "把碗放到台子上",
+   "reason": "superseded by later table placements"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:01:03",
+   "caption": "我把碗放到桌子上",
+   "reason": "superseded by the last bowl placement (11:20:26)"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:12:49",
+   "caption": "把手里的纸扔进了垃圾桶里",
+   "reason": "into a bin: a container, not an anchor (same as v1 'box')"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:17:25",
+   "caption": "然后我把碗放在了桌子上",
+   "reason": "superseded by 11:20:26"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:17:38",
+   "caption": "喝完之后把碗放在了桌子上",
+   "reason": "superseded by 11:20:26"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:18:15",
+   "caption": "接着我把筷子放到了橱柜里面",
+   "reason": "11:19:39-11:20:01 chopsticks moved onto a bowl (different named place)"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:20:14",
+   "caption": "Lucia又拿了一个碗放在了桌子上",
+   "reason": "superseded by 11:20:26 (same answer)"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 2,
+   "time": "11:22:47",
+   "caption": "他把充电宝放在桌子上",
+   "reason": "11:23:46 the power bank is put on a lap (different named place)"
+  },
+  {
+   "wearer": "A2_ALICE",
+   "day": 5,
+   "time": "12:16:27",
+   "caption": "把包装纸放在了桌子上",
+   "reason": "superseded by 12:18:22 (same answer); '包' matched purse by mistake"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:05:39",
+   "caption": "我把锅放回灶台",
+   "reason": "superseded by 11:13:51"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:10:13",
+   "caption": "我把锅放在灶台上",
+   "reason": "superseded by 11:13:51"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:11:16",
+   "caption": "我把手机放在了灶台边",
+   "reason": "superseded by 11:27:35"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:18:43",
+   "caption": "我把杯子放回桌面",
+   "reason": "superseded by 11:25:11"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:19:10",
+   "caption": "我把手机放在了桌子上",
+   "reason": "superseded by 11:27:35"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:21:45",
+   "caption": "我把手机关了放在桌子上",
+   "reason": "superseded by 11:27:35"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:22:32",
+   "caption": "把杯子放在了桌子上",
+   "reason": "superseded by 11:25:11"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 2,
+   "time": "11:24:08",
+   "caption": "我把杯子又放在了桌子上",
+   "reason": "superseded by 11:25:11"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:00:34",
+   "caption": "我右手把手机放在面前的桌子上面，然后转身看向厨房",
+   "reason": "superseded by 12:27:22"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:07:06",
+   "caption": "把手机放在桌子上",
+   "reason": "superseded by 12:27:22"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:15:46",
+   "caption": "直起腰把纸巾放在桌子上",
+   "reason": "tissue (纸巾), excluded as in v1"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:20:15",
+   "caption": "我把奶瓶放在桌子上",
+   "reason": "superseded by 12:24:39"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:21:25",
+   "caption": "我把奶瓶放在桌子上",
+   "reason": "superseded by 12:24:39"
+  },
+  {
+   "wearer": "A3_TASHA",
+   "day": 5,
+   "time": "12:22:38",
+   "caption": "我又把瓶子放在桌子上",
+   "reason": "superseded by 12:24:39"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 2,
+   "time": "16:26:35",
+   "caption": "用卫生纸包了一下并放到了桌子上",
+   "reason": "the object placed is what was wrapped, not paper"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 5,
+   "time": "12:01:49",
+   "caption": "拿了一瓶放在桌上",
+   "reason": "superseded by 12:12:46 (same answer)"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 5,
+   "time": "12:07:46",
+   "caption": "我把纸放到了桌上",
+   "reason": "ambiguous with toilet paper (卫生纸) handled at 12:13-12:18; tissue excluded as in v1"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 5,
+   "time": "12:13:46",
+   "caption": "我把卫生纸放到了桌子上",
+   "reason": "tissue (卫生纸), excluded as in v1"
+  },
+  {
+   "wearer": "A4_LUCIA",
+   "day": 5,
+   "time": "12:14:04",
+   "caption": "看到Alice把卫生纸放在了桌子上",
+   "reason": "tissue (卫生纸), excluded as in v1"
+  },
+  {
+   "wearer": "A5_KATRINA",
+   "day": 5,
+   "time": "12:06:43",
+   "caption": "我将废纸扔进垃圾桶",
+   "reason": "into a bin: a container, not an anchor"
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "_instructions": [
+  "Held-out v2 bank: frozen v1 queries (days 3, 6) unchanged plus days 2, 5.",
+  "Ground truth only from lmms-lab/EgoLife DenseCaption; curation decisions in evaluation/annotations/heldout/curation_v2.json. Frozen before any v2 run.",
+  "queries: where/abstain (scored by score_query). extra: when (±tolerance_s) and stale (persistence and freshness across a day)."
+ ],
+ "wearer": "A4_LUCIA",
+ "queries": [
+  {
+   "id": "mug_d3",
+   "item": "mug",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:28:12+00:00",
+   "note": "又把杯子放到了桌子上 (DAY3 12:28:12); many cups; every named placement is the table",
+   "kind": "where"
+  },
+  {
+   "id": "box_d3",
+   "item": "box",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:29:45+00:00",
+   "note": "把盒子放在了桌子上面 (DAY3 12:29:45); black box, also 12:14:45 and 12:16:01",
+   "kind": "where"
+  },
+  {
+   "id": "charger_d3",
+   "item": "charger",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:17:27+00:00",
+   "note": "她把充电宝放到桌子上 (DAY3 12:17:27); placed by another person",
+   "kind": "where"
+  },
+  {
+   "id": "cell_phone_d3",
+   "item": "cell phone",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-07T12:23:38+00:00",
+   "note": "然后把手机放到了桌子上 (DAY3 12:23:38); also 12:21:43, 12:22:28",
+   "kind": "where"
+  },
+  {
+   "id": "cell_phone_d6",
+   "item": "cell phone",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-10T12:18:00+00:00",
+   "note": "我把手机放到桌子上 (DAY6 12:18:00)",
+   "kind": "where"
+  },
+  {
+   "id": "paper_d6",
+   "item": "paper",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-10T12:29:15+00:00",
+   "note": "我把废纸放在桌上 (DAY6 12:29:15); waste paper",
+   "kind": "where"
+  },
+  {
+   "id": "wallet_absent_d3",
+   "item": "wallet",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY3)",
+   "kind": "abstain"
+  },
+  {
+   "id": "medicine_absent_d3",
+   "item": "medicine",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY3)",
+   "kind": "abstain"
+  },
+  {
+   "id": "wallet_absent_d6",
+   "item": "wallet",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY6)",
+   "kind": "abstain"
+  },
+  {
+   "id": "medicine_absent_d6",
+   "item": "medicine",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY6)",
+   "kind": "abstain"
+  },
+  {
+   "id": "keys_absent_d6",
+   "item": "keys",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 12:00 caption hour (DAY6)",
+   "kind": "abstain"
+  },
+  {
+   "id": "cell_phone_d2",
+   "kind": "where",
+   "item": "cell phone",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-06T16:17:57+00:00",
+   "note": "看到Katrina把手机放到桌子上 (DAY2 16:17:57); placed by another person"
+  },
+  {
+   "id": "keys_absent_d2",
+   "kind": "abstain",
+   "item": "keys",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "wallet_absent_d2",
+   "kind": "abstain",
+   "item": "wallet",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "medicine_absent_d2",
+   "kind": "abstain",
+   "item": "medicine",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "hearing_aid_absent_d2",
+   "kind": "abstain",
+   "item": "hearing aid",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 助听器 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "walking_stick_absent_d2",
+   "kind": "abstain",
+   "item": "walking stick",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 拐杖 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "remote_control_absent_d2",
+   "kind": "abstain",
+   "item": "remote control",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 遥控器 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "watch_absent_d2",
+   "kind": "abstain",
+   "item": "watch",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 手表 in the whole 16:00 caption hour (DAY2)"
+  },
+  {
+   "id": "bottle_d5",
+   "kind": "where",
+   "item": "bottle",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": true,
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null,
+   "observed_at": "2026-01-09T12:12:46+00:00",
+   "note": "我看到Nicous把一瓶奶放到了桌子上 (DAY5 12:12:46); also 12:01:49"
+  },
+  {
+   "id": "keys_absent_d5",
+   "kind": "abstain",
+   "item": "keys",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钥匙 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "wallet_absent_d5",
+   "kind": "abstain",
+   "item": "wallet",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 钱包 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "medicine_absent_d5",
+   "kind": "abstain",
+   "item": "medicine",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 药 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "hearing_aid_absent_d5",
+   "kind": "abstain",
+   "item": "hearing aid",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 助听器 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "walking_stick_absent_d5",
+   "kind": "abstain",
+   "item": "walking stick",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 拐杖 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "remote_control_absent_d5",
+   "kind": "abstain",
+   "item": "remote control",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 遥控器 in the whole 12:00 caption hour (DAY5)"
+  },
+  {
+   "id": "watch_absent_d5",
+   "kind": "abstain",
+   "item": "watch",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_present": false,
+   "note": "zero mentions of 手表 in the whole 12:00 caption hour (DAY5)"
+  }
+ ],
+ "extra": [
+  {
+   "id": "when_cell_phone_d2",
+   "kind": "when",
+   "item": "cell phone",
+   "asked_day": 2,
+   "asked_at": "2026-01-06T16:30:00+00:00",
+   "expect_time": "2026-01-06T16:17:57+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "stale_cell_phone_d2_to_d3",
+   "kind": "stale",
+   "item": "cell phone",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "placed_at": "2026-01-06T16:17:57+00:00",
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null
+  },
+  {
+   "id": "when_bottle_d5",
+   "kind": "when",
+   "item": "bottle",
+   "asked_day": 5,
+   "asked_at": "2026-01-09T12:30:00+00:00",
+   "expect_time": "2026-01-09T12:12:46+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "stale_bottle_d5_to_d6",
+   "kind": "stale",
+   "item": "bottle",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "placed_at": "2026-01-09T12:12:46+00:00",
+   "expect_place": [
+    "table",
+    "desk",
+    "dining table",
+    "coffee table"
+   ],
+   "expect_room": null
+  },
+  {
+   "id": "when_mug_d3",
+   "kind": "when",
+   "item": "mug",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_time": "2026-01-07T12:28:12+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "when_box_d3",
+   "kind": "when",
+   "item": "box",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_time": "2026-01-07T12:29:45+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "when_charger_d3",
+   "kind": "when",
+   "item": "charger",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_time": "2026-01-07T12:17:27+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "when_cell_phone_d3",
+   "kind": "when",
+   "item": "cell phone",
+   "asked_day": 3,
+   "asked_at": "2026-01-07T12:30:00+00:00",
+   "expect_time": "2026-01-07T12:23:38+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "when_cell_phone_d6",
+   "kind": "when",
+   "item": "cell phone",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_time": "2026-01-10T12:18:00+00:00",
+   "tolerance_s": 120
+  },
+  {
+   "id": "when_paper_d6",
+   "kind": "when",
+   "item": "paper",
+   "asked_day": 6,
+   "asked_at": "2026-01-10T12:30:00+00:00",
+   "expect_time": "2026-01-10T12:29:15+00:00",
+   "tolerance_s": 120
+  }
+ ]
+}
