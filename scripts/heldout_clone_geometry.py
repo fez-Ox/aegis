@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -29,6 +28,34 @@ def exists(volume, path: str) -> bool:
         return True
     except Exception:  # noqa: BLE001 - not there
         return False
+
+
+def clone(volume, name: str, target: str) -> None:
+    """Copy every file under ITEMS, grouped by destination folder.
+
+    The volume is a v1 Modal volume, which has no recursive copy, so files are
+    listed recursively and copied in batches into their mirrored folders.
+    """
+
+    groups: dict[str, list[str]] = {}
+    for item in ITEMS:
+        if item.endswith(".json"):
+            groups.setdefault(target, []).append(f"{name}/{item}")
+            continue
+        for entry in volume.listdir(f"{name}/{item}", recursive=True):
+            if entry.type.name != "FILE":
+                continue
+            rel = entry.path[len(name) + 1 :]
+            folder = f"{target}/{rel.rsplit('/', 1)[0]}"
+            groups.setdefault(folder, []).append(entry.path)
+    # Geometry last, so its presence marks a complete clone.
+    for folder in sorted(groups, key=lambda f: "outputs/geometry" in f):
+        files = groups[folder]
+        # A file-to-file copy creates the folder; batches then need it to exist.
+        first, rest = files[0], files[1:]
+        volume.copy_files([first], f"{folder}/{first.rsplit('/', 1)[-1]}")
+        for i in range(0, len(rest), 200):
+            volume.copy_files(rest[i : i + 200], folder)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -55,22 +82,7 @@ def main(argv: list[str] | None = None) -> int:
         if not exists(volume, f"{name}/outputs/geometry"):
             waiting.append(name)
             continue
-        subprocess.run(
-            ["uv", "run", "modal", "volume", "cp", "-r", VOLUME,
-             f"{name}/frames", f"{target}/frames"],
-            check=True,
-        )
-        for item in ("metadata.json", "source_metadata.json"):
-            subprocess.run(
-                ["uv", "run", "modal", "volume", "cp", VOLUME, f"{name}/{item}",
-                 f"{target}/{item}"],
-                check=True,
-            )
-        subprocess.run(
-            ["uv", "run", "modal", "volume", "cp", "-r", VOLUME,
-             f"{name}/outputs/geometry", f"{target}/outputs/geometry"],
-            check=True,
-        )
+        clone(volume, name, target)
         done += 1
         print(f"cloned {name} -> {target}", flush=True)
     print(f"cloned {done}; already {skipped}; waiting on geometry {len(waiting)}")
