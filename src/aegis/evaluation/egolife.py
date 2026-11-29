@@ -201,7 +201,9 @@ def score_query(query: Query, state: dict[str, Any] | None) -> dict[str, Any]:
     if state is None:
         result.update(
             present_ok=not query.expect_present,
-            room_ok=None,
+            # A room or place the bank expects but the system never found is
+            # wrong, not unscored; None here would silently inflate the rate.
+            room_ok=False if query.expect_room else None,
             anchor_ok=None,
             place_ok=False if query.expect_place else None,
         )

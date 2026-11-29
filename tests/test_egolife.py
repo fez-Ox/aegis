@@ -547,3 +547,14 @@ def test_tier_sidecar_supports_t1_annotations() -> None:
     assert len(expanded) == 1
     assert expanded[0].tier == "T1"
     assert expanded[0].t1_expected_instance_id == 7
+
+
+def test_missing_object_fails_expected_room_and_place() -> None:
+    query = Query(
+        id="q", item="bottle", asked_day=3, expect_room="Kitchen", expect_place=None
+    )
+    result = score_query(query, None)
+    assert result["room_ok"] is False
+    assert result["present_ok"] is False
+    unscored = score_query(Query(id="r", item="mug", asked_day=3), None)
+    assert unscored["room_ok"] is None
