@@ -344,6 +344,40 @@ class Perception:
         model_cache_volume.commit()
         return result
 
+    @modal.method()
+    def detect_frames(self, frames: dict[str, bytes], config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+        """2-D detections (hands, objects, hand-contact pairs) for loose frames.
+
+        Each frame is run on its own, so tracks never link unrelated frames.
+        Used by the Step 2 hand-contact gate to score today's contact rule.
+        """
+
+        import tempfile
+        from pathlib import Path
+
+        from aegis.core.config import RuntimeConfig
+        from aegis.perception.detector import detect_and_track_objects, load_models
+
+        runtime = RuntimeConfig.from_mapping(config)
+        if self.models is None:
+            self.models = load_models(
+                runtime.perception,
+                sam2_config=runtime.sam2,
+                weights_dir=Path(runtime.storage.model_mount) / "yolo",
+            )
+        vocab = runtime.vocab()
+        out: dict[str, list[dict[str, Any]]] = {}
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, (name, data) in enumerate(sorted(frames.items())):
+                (Path(tmp) / name).write_bytes(data)
+                records = [{"frame_id": index, "timestamp": 0.0, "filename": name}]
+                detections = detect_and_track_objects(
+                    records, Path(tmp), runtime.perception, sam2_config=None,
+                    vocabulary=vocab, models=self.models,
+                )
+                out[Path(name).stem] = [d.as_dict() for d in detections]
+        return out
+
 
 @app.function(
     image=CPU_IMAGE,

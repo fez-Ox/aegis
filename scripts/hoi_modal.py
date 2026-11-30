@@ -94,7 +94,7 @@ visor_image = (
     .run_commands(
         "git clone https://github.com/facebookresearch/detectron2.git /opt/detectron2",
         "cd /opt/detectron2 && git rev-parse HEAD > /opt/detectron2.commit"
-        " && TORCH_CUDA_ARCH_LIST='8.6;8.9' FORCE_CUDA=1 pip install --no-build-isolation -e .",
+        " && CC=gcc CXX=g++ TORCH_CUDA_ARCH_LIST='8.6;8.9' FORCE_CUDA=1 pip install --no-build-isolation -e .",
         f"git clone https://github.com/epic-kitchens/VISOR-HOS.git /opt/visor && cd /opt/visor && git checkout {VISOR_COMMIT}",
         f"mkdir -p /opt/visor/checkpoints && curl -sSL -o /opt/visor/checkpoints/model_final_hos.pth '{WEIGHTS}'"
         " && sha256sum /opt/visor/checkpoints/model_final_hos.pth > /opt/visor/weights.sha256",
@@ -147,3 +147,4 @@ def main(frames: str = "outputs/evaluation/hoi/frames", limit: int = 0) -> None:
     print(json.dumps(meta))
     if result["returncode"] != 0 or not result["preds"]:
         print(result["log"])
+
