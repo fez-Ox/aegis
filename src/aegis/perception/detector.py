@@ -445,6 +445,8 @@ class Sam3Adapter:
     hand contact) therefore runs unchanged for SAM3 as for YOLOE.
     """
 
+    PROMPT_CHUNK = 16  # demo.yaml's 18 prompts fit an L4; 56 do not
+
     def __init__(self, config: PerceptionConfig):
         self.config = config
         self.prompts: list[str] = []
@@ -486,19 +488,25 @@ class Sam3Adapter:
         results: list[_Sam3Result] = []
         for image in images:
             pil = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-            inputs = self._processor(
-                images=[pil] * len(self.prompts),
-                text=self.prompts,
-                return_tensors="pt",
-            ).to(self._device)
-            with torch.no_grad():
-                outputs = self._model(**inputs)
-            processed_all = self._processor.post_process_instance_segmentation(
-                outputs,
-                threshold=0.2,
-                mask_threshold=0.5,
-                target_sizes=inputs["original_sizes"].tolist(),
-            )
+            # Each prompt is an independent batch element, so chunking the
+            # prompts changes memory only, not results (56 at once OOMs an L4).
+            processed_all: list[dict] = []
+            for start in range(0, len(self.prompts), self.PROMPT_CHUNK):
+                chunk = self.prompts[start : start + self.PROMPT_CHUNK]
+                inputs = self._processor(
+                    images=[pil] * len(chunk),
+                    text=chunk,
+                    return_tensors="pt",
+                ).to(self._device)
+                with torch.no_grad():
+                    outputs = self._model(**inputs)
+                processed_all += self._processor.post_process_instance_segmentation(
+                    outputs,
+                    threshold=0.2,
+                    mask_threshold=0.5,
+                    target_sizes=inputs["original_sizes"].tolist(),
+                )
+                del inputs, outputs
             raw: list[tuple[str, float, tuple[float, float, float, float]]] = []
             masks: list[Any] = []
             for prompt, processed in zip(self.prompts, processed_all, strict=True):
