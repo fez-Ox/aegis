@@ -3,7 +3,7 @@
   "id": "000",
   "item": "watch",
   "image": "img/q000.jpg",
-  "detector_label": "Paper #3"
+  "detector_label": "Watch #10"
  },
  {
   "id": "001",
@@ -21,25 +21,25 @@
   "id": "003",
   "item": "medicine",
   "image": "img/q003.jpg",
-  "detector_label": "Cell Phone #3"
+  "detector_label": "Medicine #21"
  },
  {
   "id": "004",
   "item": "watch",
   "image": "img/q004.jpg",
-  "detector_label": "Bottle #30"
+  "detector_label": "Watch #31"
  },
  {
   "id": "005",
   "item": "medicine",
   "image": "img/q005.jpg",
-  "detector_label": "Clothes #12"
+  "detector_label": "Medicine #14"
  },
  {
   "id": "006",
   "item": "watch",
   "image": "img/q006.jpg",
-  "detector_label": "Clothes #1"
+  "detector_label": "Watch #6"
  },
  {
   "id": "007",
@@ -75,7 +75,7 @@
   "id": "012",
   "item": "medicine",
   "image": "img/q012.jpg",
-  "detector_label": "Bottle #10"
+  "detector_label": "Medicine #11"
  },
  {
   "id": "013",
@@ -153,7 +153,7 @@
   "id": "025",
   "item": "wallet",
   "image": "img/q025.jpg",
-  "detector_label": "Bottle #9"
+  "detector_label": "Wallet #24"
  },
  {
   "id": "026",
@@ -165,7 +165,7 @@
   "id": "027",
   "item": "watch",
   "image": "img/q027.jpg",
-  "detector_label": "Cell Phone #9"
+  "detector_label": "Watch #10"
  },
  {
   "id": "028",
@@ -183,7 +183,7 @@
   "id": "030",
   "item": "medicine",
   "image": "img/q030.jpg",
-  "detector_label": "Bottle #5"
+  "detector_label": "Medicine #10"
  },
  {
   "id": "031",
@@ -273,19 +273,19 @@
   "id": "045",
   "item": "medicine",
   "image": "img/q045.jpg",
-  "detector_label": "Clothes #1"
+  "detector_label": "Medicine #2"
  },
  {
   "id": "046",
   "item": "remote control",
   "image": "img/q046.jpg",
-  "detector_label": "Laptop #5"
+  "detector_label": "Remote Control #26"
  },
  {
   "id": "047",
   "item": "medicine",
   "image": "img/q047.jpg",
-  "detector_label": "Cell Phone #1"
+  "detector_label": "Medicine #21"
  },
  {
   "id": "048",
@@ -309,7 +309,7 @@
   "id": "051",
   "item": "wallet",
   "image": "img/q051.jpg",
-  "detector_label": "Plate #3"
+  "detector_label": "Wallet #23"
  },
  {
   "id": "052",
@@ -333,13 +333,13 @@
   "id": "055",
   "item": "remote control",
   "image": "img/q055.jpg",
-  "detector_label": "Mug #8"
+  "detector_label": "Remote Control #32"
  },
  {
   "id": "056",
   "item": "keys",
   "image": "img/q056.jpg",
-  "detector_label": "Medicine #22"
+  "detector_label": "Keys #23"
  },
  {
   "id": "057",

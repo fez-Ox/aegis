@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import subprocess
 import sys
@@ -36,6 +37,7 @@ from aegis.remote.api import app  # noqa: E402
 ROWS = Path("outputs/evaluation/heldout_v2")
 OUT = Path("evaluation/reports/heldout_v2/audit")
 VOLUME = "aegis-poc-data"
+V2_PROFILE = "shahmeeramir"
 
 
 def cited_run(store, instance_id: int, asked_at: str) -> dict | None:
@@ -46,22 +48,39 @@ def cited_run(store, instance_id: int, asked_at: str) -> dict | None:
     return dict(row) if row is not None else None
 
 
-def graph_run(session_id: str, run: dict) -> dict | None:
+def graph_run(session_id: str, run: dict, canonical: str) -> dict | None:
+    """The scene-graph run behind a store run.
+
+    The store extends a run when later graph runs of the same instance
+    continue it, so end times can differ; several objects can also start a
+    run on the same keyframe. Match on the object's category, the relation
+    and the start time; break ties by end time, then fall back to the
+    category's run with the nearest start inside the store run.
+    """
+
     path = Path("outputs") / session_id / "objects" / "r4d_scene_graph.json"
     if not path.exists():
         return None
     graph = json.loads(path.read_text(encoding="utf-8"))
-    for candidate in graph["state_runs"]:
-        if candidate["start_wallclock"] == run["start_at"] and candidate["relation"] == run["relation"]:
-            return candidate
-    return None
+    canon = {s["instance_id"]: s["canonical"] for s in graph["latest_states"]}
+    same = [r for r in graph["state_runs"]
+            if canon.get(r["instance_id"]) == canonical and r["relation"] == run["relation"]]
+    exact = [r for r in same if r["start_wallclock"] == run["start_at"]]
+    if len(exact) > 1:
+        exact = [r for r in exact if r["end_wallclock"] == run["end_at"]] or exact[:1]
+    if exact:
+        return exact[0]
+    inside = [r for r in same if run["start_at"] <= r["start_wallclock"] <= run["end_at"]]
+    return min(inside, key=lambda r: r["start_wallclock"]) if inside else None
 
 
 def fetch_frame(session_id: str, frame: int, dest: Path) -> bool:
     remote = f"/{session_id}/frames/frame_{frame:06d}.png"
+    # v2 frames live on the original workspace, whatever the default profile is.
+    env = {**os.environ, "MODAL_PROFILE": V2_PROFILE}
     result = subprocess.run(
         ["modal", "volume", "get", "--force", VOLUME, remote, str(dest)],
-        capture_output=True, text=True,
+        capture_output=True, text=True, env=env,
     )
     return result.returncode == 0 and dest.exists()
 
@@ -101,8 +120,10 @@ def main(argv: list[str] | None = None) -> int:
                 missing.append({**entry, "why": "answer no longer cites a state"})
                 continue
             store = get_store(home_id)
-            run = cited_run(store, int(observation.split(":")[1]), q["asked_at"])
-            source = graph_run(run["session_id"], run) if run else None
+            instance_id = int(observation.split(":")[1])
+            run = cited_run(store, instance_id, q["asked_at"])
+            canonical = store.one("SELECT canonical FROM instance WHERE instance_id = ?", (instance_id,))[0]
+            source = graph_run(run["session_id"], run, canonical) if run else None
             if source is None:
                 missing.append({**entry, "why": "cited run not found in scene graph"})
                 continue

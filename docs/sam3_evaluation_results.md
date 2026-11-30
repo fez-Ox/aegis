@@ -102,8 +102,13 @@ The original answer key is unchanged, and both versions are reported:
 | Correct "not seen" (≥ 80 %) | 86/97 (89 %) | 81/85 (95 %) | 49/97 (51 %) | 49/85 (58 %) |
 | False found (≤ 5 %) | 11/97 (11 %) FAIL | 4/85 (4.7 %, CI 1.8–11.5) PASS | 48/97 (49 %) | 36/85 (42 %) FAIL |
 
-The gap between the arms survives the audit (paired McNemar 34 vs 2,
-p < 0.001). SAM3's false "found" answers are mostly real. In 10 of its 33
-confirmed errors, the cited object was first detected as something else (a
-bottle, phone or clothes later answering for "medicine" or "watch"). Source:
-`audited_e4.json`.
+**Correction (2026-11-30): these audit numbers are provisional.** The first
+export matched a store run to its scene-graph run by start time and relation
+only. For 15 of the 59 items, another object started a run on the same
+keyframe, so the labeller was shown the wrong object. This was an export bug,
+not an identity bug in Aegis: the memory did cite a watch, medicine or wallet
+instance. An earlier note here said "the cited object was first detected as
+something else"; that was wrong and is withdrawn. The matcher now also uses
+the object's category, and the 15 frames have been replaced and are being
+relabelled. The other 44 labels were checked and showed the right object.
+Source: `audited_e4.json` (to be regenerated).
