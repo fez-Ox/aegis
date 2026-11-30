@@ -762,10 +762,16 @@ def event_summary(event: dict[str, Any]) -> str:
         if dst_relation == "on_floor":
             return f"{obj} was put on the floor{room}."
         return f"{obj} was put down{room}."
-    if kind == "anchor_change" or (
-        src_anchor and dst_anchor and src_anchor != dst_anchor
-    ):
+    if src_anchor and dst_anchor and src_anchor != dst_anchor:
         return f"{obj} moved from {src_anchor} to {dst_anchor}{room}."
+    if kind == "anchor_change" and src_anchor and not dst_anchor:
+        # The destination has no anchor (floor, carried, unresolved): never
+        # print "to None", which also made compaction reject the summary.
+        if dst_relation == "carried_by_user":
+            return f"{obj} was taken from {src_anchor}{room}."
+        if dst_relation == "on_floor":
+            return f"{obj} moved from {src_anchor} to the floor{room}."
+        return f"{obj} moved away from {src_anchor}{room}."
     if dst_relation == "carried_by_user":
         return f"{obj} is being carried{room}."
     if dst_anchor:

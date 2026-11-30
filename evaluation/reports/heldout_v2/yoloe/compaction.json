@@ -17,43 +17,29 @@
   34
  ],
  "bytes_before": 18396280,
- "bytes_after": 17473260,
+ "bytes_after": 17639701,
  "per_wearer": {
   "A2_ALICE": {
    "days_compacted": [
-    "2026-01-07"
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-09",
+    "2026-01-10"
    ],
-   "days_failed": [
-    [
-     "2026-01-06",
-     "summary activity:4 has empty or unresolved text"
-    ],
-    [
-     "2026-01-09",
-     "summary instance:347 has empty or unresolved text"
-    ],
-    [
-     "2026-01-10",
-     "summary instance:204 has empty or unresolved text"
-    ]
-   ],
-   "runs_deleted": 535,
-   "summaries_written": 166
+   "days_failed": [],
+   "runs_deleted": 1313,
+   "summaries_written": 510
   },
   "A3_TASHA": {
    "days_compacted": [
     "2026-01-06",
     "2026-01-07",
-    "2026-01-09"
+    "2026-01-09",
+    "2026-01-10"
    ],
-   "days_failed": [
-    [
-     "2026-01-10",
-     "summary activity:20 has empty or unresolved text"
-    ]
-   ],
-   "runs_deleted": 945,
-   "summaries_written": 360
+   "days_failed": [],
+   "runs_deleted": 1004,
+   "summaries_written": 437
   },
   "A4_LUCIA": {
    "days_compacted": [
@@ -68,45 +54,25 @@
   },
   "A5_KATRINA": {
    "days_compacted": [
-    "2026-01-07"
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-09",
+    "2026-01-10"
    ],
-   "days_failed": [
-    [
-     "2026-01-06",
-     "summary activity:8 has empty or unresolved text"
-    ],
-    [
-     "2026-01-09",
-     "summary instance:266 has empty or unresolved text"
-    ],
-    [
-     "2026-01-10",
-     "summary activity:25 has empty or unresolved text"
-    ]
-   ],
-   "runs_deleted": 464,
-   "summaries_written": 165
+   "days_failed": [],
+   "runs_deleted": 691,
+   "summaries_written": 364
   },
   "A6_SHURE": {
    "days_compacted": [
-    "2026-01-09"
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-09",
+    "2026-01-10"
    ],
-   "days_failed": [
-    [
-     "2026-01-06",
-     "summary instance:3 has empty or unresolved text"
-    ],
-    [
-     "2026-01-07",
-     "summary instance:153 has empty or unresolved text"
-    ],
-    [
-     "2026-01-10",
-     "summary instance:280 has empty or unresolved text"
-    ]
-   ],
-   "runs_deleted": 120,
-   "summaries_written": 83
+   "days_failed": [],
+   "runs_deleted": 680,
+   "summaries_written": 432
   }
  },
  "memory_drop_points": 0.0,

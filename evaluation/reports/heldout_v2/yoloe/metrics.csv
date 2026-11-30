@@ -53,7 +53,7 @@ new_days,E10,Persistence: still remembered one day later,22,25,0.88,0.7,0.958,,r
 new_days,E10,Stale question: right place one day later,2,25,0.08,0.022,0.25,,reported
 new_days,E1,Mean reciprocal rank,,25,0.6333,,,,reported
 new_days,E4,Expected calibration error (direct answers),,15,0.4076,,,,reported
-all,E6,"Server latency p95, ms (ask route, in-process)",,208,160.3,,,500,PASS
+all,E6,"Server latency p95, ms (ask route, in-process)",,208,172.7,,,500,PASS
 all,E11,Sessions leaked into another wearer's memory,0,120,0.0,,,0.0,PASS
 all,E13,Store bytes per hour of capture,,120,1839628,,,,reported
 all,E5,Compaction drop in memory accuracy (points; 11/34 -> 11/34),,34,0.0,,,15,PASS

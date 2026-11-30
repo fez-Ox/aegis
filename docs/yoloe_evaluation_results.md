@@ -39,7 +39,7 @@ in `evaluation/reports/heldout/` (v1) and `evaluation/reports/heldout_v2/yoloe/`
 | E4 | Wrong direct answers (false confidence) | 9/17 | 0.53 | 0.31–0.74 | — | reported |
 | E4 | Old sighting presented as current (AC-28) | 2/25 | 0.08 | 0.02–0.25 | 0 | FAIL |
 | E4 | Expected calibration error, direct answers | n = 17 | 0.38 | — | — | reported |
-| E5 | Compaction accuracy drop | n = 34 | 0 pts | — | ≤ 15 pts | **INVALID**, see §5 |
+| E5 | Compaction accuracy drop | n = 34 | 0 pts | — | ≤ 15 pts | **PASS** (20/20 days compacted), see §5 |
 | E6 | Server latency p95 (in-process ask route) | n = 208 | 160 ms | — | < 500 ms | PASS |
 | E10 | Still remembered one day later | 22/25 | 0.88 | 0.70–0.96 | — | reported |
 | E10 | Right place one day later | 2/25 | 0.08 | 0.02–0.25 | — | reported |
@@ -113,7 +113,7 @@ projection, not a measurement: 12 h of wear a day ≈ 22 MB a day before
 compaction. Evidence crops dominate, so crop resolution and how many crops are
 kept per object are the main levers.
 
-## 5. Compaction (E5): the PASS is not valid
+## 5. Compaction (E5)
 
 `scripts/heldout_compaction.py` compacts a copy of each final store with every day
 eligible (`hot_days = 1`) and asks the same questions before and after.
@@ -122,23 +122,24 @@ eligible (`hot_days = 1`) and asks the same questions before and after.
 |---|---|---|
 | Memory accuracy (latest placement per object) | 11/34 | 11/34 |
 | Answer accuracy | 5/34 | 5/34 |
-| Store size | 18.40 MB | 17.47 MB (−5 %) |
+| Store size | 18.40 MB | 17.64 MB (−4 %) |
 
-**Only 10 of 20 wearer-days compacted.** The other 10 failed with
-"summary … has empty or unresolved text":
+**All 20 wearer-days compacted** (after the fix for bug 6, below). The first run
+compacted only 10 of 20: event sentences such as "Bottle #42 moved from Sink #1
+to None" made the summary check reject the day. The stores were rebuilt from the
+same graphs (no GPU); every v2 score is unchanged.
 
-| Wearer | Days compacted | Failed | Runs deleted | Summaries written |
-|---|---|---|---|---|
-| A2_ALICE | 1/4 | 3 | 535 | 166 |
-| A3_TASHA | 3/4 | 1 | 945 | 360 |
-| A4_LUCIA | 4/4 | 0 | 966 | 432 |
-| A5_KATRINA | 1/4 | 3 | 464 | 165 |
-| A6_SHURE | 1/4 | 3 | 120 | 83 |
+| Wearer | Days compacted | Runs deleted | Summaries written |
+|---|---|---|---|
+| A2_ALICE | 4/4 | 1,313 | 510 |
+| A3_TASHA | 4/4 | 1,004 | 437 |
+| A4_LUCIA | 4/4 | 966 | 432 |
+| A5_KATRINA | 4/4 | 691 | 364 |
+| A6_SHURE | 4/4 | 680 | 432 |
 
-The 0-point drop was measured with half the days left uncompacted, and the
-5 % saving says nothing about full compaction. Until the bug below is fixed,
-E5 should be reported as "partially run", not PASS. `docs/heldout_evaluation_report.md` and
-`metrics.csv` still show E5 as PASS.
+E5 is now a valid PASS: 0-point drop, against a ≤ 15-point bar. The size saving
+is small because compaction replaces state runs with summaries but keeps the
+evidence crops, which are 69 % of the store (§4).
 
 ## 6. Cost
 
@@ -159,7 +160,7 @@ Modal bills an L4 GPU.
 | 3 | `egolife_eval` cost report | Reports $0 under `--no-upload` | Cost invisible | Worked around: `scripts/heldout_cost.py` reads stage times from the volume |
 | 4 | Segment ids and caption folders | Not participant-aware: wearers collided | Cross-wearer overwrites | Fixed (ids `egolife_<wearer>_d<day>_s<seg>`) |
 | 5 | `HomeStore.states_as_of` | Filters state runs by start time only, so a run continuing onto a later day leaks that later sighting into an earlier "as of" view | Answers can see the future | **Open.** Evaluation works around it with per-day snapshots; store needs to clip `end_at`/`last_seen` to the cutoff |
-| 6 | `src/aegis/memory/compaction.py` | 10 of 20 days fail: "summary … has empty or unresolved text" | Compaction mostly does not happen; storage barely shrinks | **Open** |
+| 6 | `src/aegis/memory/compaction.py` | 10 of 20 days failed: "summary … has empty or unresolved text", caused by event text "moved from X to None" (`reasoning.event_summary`) | Compaction mostly did not happen | **Fixed**; regression test in `tests/test_reasoning.py`; 20/20 days now compact |
 | 7 | Pipeline pointmaps | Deleted after detection unless `vggt.keep_pointmaps` | A second detector cannot reuse geometry; SAM3 must rerun VGGT | Open (design) |
 | 8 | VGGT weights | Public mirror `wincentIsMe/VGGT-Omega` (sha256 `6742f744…`) differs from the official checkpoint (`c02da418…`) | Every Aegis run so far used the mirror | Open; SAM3 arm pinned to the mirror for a fair comparison |
 | 9 | `tests/test_activity` | Depends on a local store | Fails on a clean checkout | Open |

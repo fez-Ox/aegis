@@ -53,10 +53,10 @@ False-found is the dominant failure, against 11 for YOLOE.
 
 - Store size after day 6, all five wearers: **23.0 MB for SAM3 vs 18.4 MB for YOLOE**
   (+25 %), because SAM3 keeps more objects and evidence crops.
-- Compaction (E5): accuracy 3/34 before and after, 23.0 → 22.5 MB (−2 %). As with
-  YOLOE this is **not a valid pass**: 7 of 20 wearer-days failed with
-  "summary … has empty or unresolved text", so only 13 compacted. The
-  compaction bug must be fixed before E5 can be claimed for either arm.
+- Compaction (E5): accuracy 3/34 before and after, 23.0 → 22.1 MB (−4 %), with
+  **all 20 wearer-days compacted** after the compaction fix (it failed on 7 of 20
+  before). **PASS** for both arms. The size saving is small because evidence crops are
+  kept.
 
 ## Cost and run notes
 

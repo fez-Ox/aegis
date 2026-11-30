@@ -105,7 +105,7 @@ of 25 objects a day later, and loses nothing when old days are compacted.
 | E4 | Wrong direct answers (false confidence) | 9/17 | 0.53 | 0.31–0.74 | — | — |
 | E4 | Stale sighting presented as current (AC-28) | 2/25 | 0.08 | 0.02–0.25 | 0 | FAIL |
 | E4 | Expected calibration error, direct answers (n = 17) | — | 0.38 | — | — | — |
-| E5 | Compaction drop, memory / answer (11/34, 5/34 before and after) | — | 0 / 0 pts | — | ≤ 15 | PASS |
+| E5 | Compaction drop, memory / answer (11/34, 5/34 before and after; 20/20 wearer-days compacted after the compaction fix) | — | 0 / 0 pts | — | ≤ 15 | PASS |
 | E6 | Server latency p95 (in-process ask route, n = 208) | — | 160 ms | — | < 500 ms | PASS |
 | E10 | Still remembered one day later | 22/25 | 0.88 | 0.70–0.96 | — | — |
 | E11 | Sessions leaked across wearers | 0/120 | 0 | — | 0 | PASS |

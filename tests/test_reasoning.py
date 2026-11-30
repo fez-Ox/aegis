@@ -242,3 +242,29 @@ def test_event_summaries() -> None:
         )
         == "You moved from Room #1 to the Kitchen."
     )
+
+
+def test_anchor_change_with_missing_anchor_never_prints_none() -> None:
+    """Regression: "moved from Desk #4 to None" made compaction reject the day."""
+
+    from aegis.memory.reasoning import event_summary
+
+    def say(**event: object) -> str:
+        return event_summary({"event_type": "anchor_change", "object": "Cup #1", **event})
+
+    assert say(source_anchor="Desk #4") == "Cup #1 moved away from Desk #4."
+    assert (
+        say(source_anchor="Desk #4", destination_relation="on_floor")
+        == "Cup #1 moved from Desk #4 to the floor."
+    )
+    assert (
+        say(source_anchor="Desk #4", destination_relation="carried_by_user")
+        == "Cup #1 was taken from Desk #4."
+    )
+    assert (
+        say(destination_anchor="Sofa #4", destination_relation="on_surface")
+        == "Cup #1 is now on Sofa #4."
+    )
+    assert say() == "Cup #1 changed place."
+    for text in (say(source_anchor="Desk #4"), say(destination_anchor="Sofa #4"), say()):
+        assert "None" not in text
