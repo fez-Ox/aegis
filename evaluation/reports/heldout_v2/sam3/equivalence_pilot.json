@@ -1,0 +1,23 @@
+{
+ "reference_boxes": 2331,
+ "new_boxes": 2331,
+ "matched": 2116,
+ "matched_fraction_of_reference": 0.9078,
+ "matched_fraction_of_new": 0.9078,
+ "max_confidence_diff": 0.084,
+ "label_count_diff": {
+  "bottle": 1,
+  "box": 12,
+  "cell phone": 2,
+  "chair": -1,
+  "clothes": 1,
+  "desk": -2,
+  "dining table": 2,
+  "food": -5,
+  "hand": -9,
+  "paper": -1,
+  "trash bin": -1,
+  "wallet": 1
+ },
+ "verdict": "FAIL"
+}

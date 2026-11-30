@@ -1,0 +1,57 @@
+{
+ "paired_questions": 208,
+ "kinds": {
+  "where": 43,
+  "abstain": 97,
+  "stale": 25,
+  "when": 43
+ },
+ "where:answer_correct": {
+  "n": 43,
+  "yoloe": 8,
+  "sam3": 7,
+  "only_yoloe": 5,
+  "only_sam3": 4,
+  "p_exact_mcnemar": 1.0
+ },
+ "where:memory_correct": {
+  "n": 43,
+  "yoloe": 19,
+  "sam3": 10,
+  "only_yoloe": 13,
+  "only_sam3": 4,
+  "p_exact_mcnemar": 0.049
+ },
+ "where:recall_at_3": {
+  "n": 43,
+  "yoloe": 30,
+  "sam3": 26,
+  "only_yoloe": 10,
+  "only_sam3": 6,
+  "p_exact_mcnemar": 0.4545
+ },
+ "abstain:answer_correct": {
+  "n": 97,
+  "yoloe": 86,
+  "sam3": 49,
+  "only_yoloe": 39,
+  "only_sam3": 2,
+  "p_exact_mcnemar": 0.0
+ },
+ "when:answer_correct": {
+  "n": 43,
+  "yoloe": 3,
+  "sam3": 4,
+  "only_yoloe": 2,
+  "only_sam3": 3,
+  "p_exact_mcnemar": 1.0
+ },
+ "stale:answer_correct": {
+  "n": 25,
+  "yoloe": 2,
+  "sam3": 4,
+  "only_yoloe": 2,
+  "only_sam3": 4,
+  "p_exact_mcnemar": 0.6875
+ }
+}

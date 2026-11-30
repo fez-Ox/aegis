@@ -1,0 +1,105 @@
+{
+ "arm": "sam3",
+ "memory_before": [
+  3,
+  34
+ ],
+ "memory_after": [
+  3,
+  34
+ ],
+ "answer_before": [
+  3,
+  34
+ ],
+ "answer_after": [
+  3,
+  34
+ ],
+ "bytes_before": 23016743,
+ "bytes_after": 22525981,
+ "per_wearer": {
+  "A2_ALICE": {
+   "days_compacted": [
+    "2026-01-09"
+   ],
+   "days_failed": [
+    [
+     "2026-01-06",
+     "summary activity:3 has empty or unresolved text"
+    ],
+    [
+     "2026-01-07",
+     "summary instance:306 has empty or unresolved text"
+    ],
+    [
+     "2026-01-10",
+     "summary activity:24 has empty or unresolved text"
+    ]
+   ],
+   "runs_deleted": 639,
+   "summaries_written": 254
+  },
+  "A3_TASHA": {
+   "days_compacted": [
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-09",
+    "2026-01-10"
+   ],
+   "days_failed": [],
+   "runs_deleted": 1253,
+   "summaries_written": 800
+  },
+  "A4_LUCIA": {
+   "days_compacted": [
+    "2026-01-06",
+    "2026-01-09",
+    "2026-01-10"
+   ],
+   "days_failed": [
+    [
+     "2026-01-07",
+     "summary activity:11 has empty or unresolved text"
+    ]
+   ],
+   "runs_deleted": 1182,
+   "summaries_written": 594
+  },
+  "A5_KATRINA": {
+   "days_compacted": [
+    "2026-01-07",
+    "2026-01-09"
+   ],
+   "days_failed": [
+    [
+     "2026-01-06",
+     "summary activity:6 has empty or unresolved text"
+    ],
+    [
+     "2026-01-10",
+     "summary activity:31 has empty or unresolved text"
+    ]
+   ],
+   "runs_deleted": 661,
+   "summaries_written": 387
+  },
+  "A6_SHURE": {
+   "days_compacted": [
+    "2026-01-07",
+    "2026-01-09",
+    "2026-01-10"
+   ],
+   "days_failed": [
+    [
+     "2026-01-06",
+     "summary activity:6 has empty or unresolved text"
+    ]
+   ],
+   "runs_deleted": 828,
+   "summaries_written": 639
+  }
+ },
+ "memory_drop_points": 0.0,
+ "answer_drop_points": 0.0
+}

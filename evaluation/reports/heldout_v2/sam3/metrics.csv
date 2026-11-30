@@ -1,0 +1,70 @@
+subset,eval,metric,k,n,value,ci_low,ci_high,target,verdict
+all,E1,'Where' answer accuracy (what the app says),7,43,0.163,0.081,0.3,0.7,FAIL
+all,E1,"'Where' memory accuracy (store's best state, v1 metric)",10,43,0.233,0.132,0.377,0.7,FAIL
+all,E1,Recall@3 (production ranker),26,43,0.605,0.456,0.736,,reported
+all,E1,Object present in memory at all,38,43,0.884,0.755,0.949,,reported
+all,E2,'When' within 2 min of the placement caption (pre-registered),4,43,0.093,0.037,0.216,0.6,FAIL
+all,E2,'When' between placement and question (post hoc),33,43,0.767,0.623,0.868,,reported
+all,E3,Evidence attached to every non-abstaining answer,82,82,1.0,0.955,1.0,1.0,PASS
+all,E3,Cited evidence within 60 s of the placement caption,4,34,0.118,0.047,0.266,,reported
+all,E4,Correct 'not seen' (abstention recall),49,97,0.505,0.407,0.603,0.8,FAIL
+all,E4,Abstention precision,49,58,0.845,0.731,0.916,,reported
+all,E4,False-found rate,48,97,0.495,0.397,0.593,0.05,FAIL
+all,E4,False-not-found rate,9,43,0.209,0.114,0.352,,reported
+all,E4,False-confidence rate (wrong direct answers),27,34,0.794,0.632,0.897,,reported
+all,E4,Stale-confident answers (old sighting shown as current),4,25,0.16,0.064,0.347,0.0,FAIL
+all,E10,Persistence: still remembered one day later,22,25,0.88,0.7,0.958,,reported
+all,E10,Stale question: right place one day later,4,25,0.16,0.064,0.347,,reported
+all,E1,Mean reciprocal rank,,43,0.3682,,,,reported
+all,E4,Expected calibration error (direct answers),,34,0.7077,,,,reported
+v1_days,E1,'Where' answer accuracy (what the app says),0,18,0.0,0.0,0.176,0.7,FAIL
+v1_days,E1,"'Where' memory accuracy (store's best state, v1 metric)",0,18,0.0,0.0,0.176,0.7,FAIL
+v1_days,E1,Recall@3 (production ranker),10,18,0.556,0.337,0.754,,reported
+v1_days,E1,Object present in memory at all,16,18,0.889,0.672,0.969,,reported
+v1_days,E2,'When' within 2 min of the placement caption (pre-registered),4,18,0.222,0.09,0.452,0.6,FAIL
+v1_days,E2,'When' between placement and question (post hoc),12,18,0.667,0.437,0.837,,reported
+v1_days,E3,Evidence attached to every non-abstaining answer,38,38,1.0,0.908,1.0,1.0,PASS
+v1_days,E3,Cited evidence within 60 s of the placement caption,4,16,0.25,0.102,0.495,,reported
+v1_days,E4,Correct 'not seen' (abstention recall),7,29,0.241,0.122,0.421,0.8,FAIL
+v1_days,E4,Abstention precision,7,9,0.778,0.453,0.937,,reported
+v1_days,E4,False-found rate,22,29,0.759,0.579,0.878,0.05,FAIL
+v1_days,E4,False-not-found rate,2,18,0.111,0.031,0.328,,reported
+v1_days,E4,False-confidence rate (wrong direct answers),16,16,1.0,0.806,1.0,,reported
+v1_days,E4,Stale-confident answers (old sighting shown as current),0,0,,,,0.0,NOT RUN
+v1_days,E10,Persistence: still remembered one day later,0,0,,,,,NOT RUN
+v1_days,E10,Stale question: right place one day later,0,0,,,,,NOT RUN
+v1_days,E1,Mean reciprocal rank,,18,0.287,,,,reported
+v1_days,E4,Expected calibration error (direct answers),,16,0.8937,,,,reported
+new_days,E1,'Where' answer accuracy (what the app says),7,25,0.28,0.143,0.476,0.7,FAIL
+new_days,E1,"'Where' memory accuracy (store's best state, v1 metric)",10,25,0.4,0.234,0.593,0.7,FAIL
+new_days,E1,Recall@3 (production ranker),16,25,0.64,0.445,0.798,,reported
+new_days,E1,Object present in memory at all,22,25,0.88,0.7,0.958,,reported
+new_days,E2,'When' within 2 min of the placement caption (pre-registered),0,25,0.0,0.0,0.133,0.6,FAIL
+new_days,E2,'When' between placement and question (post hoc),21,25,0.84,0.653,0.936,,reported
+new_days,E3,Evidence attached to every non-abstaining answer,44,44,1.0,0.92,1.0,1.0,PASS
+new_days,E3,Cited evidence within 60 s of the placement caption,0,18,0.0,0.0,0.176,,reported
+new_days,E4,Correct 'not seen' (abstention recall),42,68,0.618,0.499,0.724,0.8,FAIL
+new_days,E4,Abstention precision,42,49,0.857,0.733,0.929,,reported
+new_days,E4,False-found rate,26,68,0.382,0.276,0.501,0.05,FAIL
+new_days,E4,False-not-found rate,7,25,0.28,0.143,0.476,,reported
+new_days,E4,False-confidence rate (wrong direct answers),11,18,0.611,0.386,0.797,,reported
+new_days,E4,Stale-confident answers (old sighting shown as current),4,25,0.16,0.064,0.347,0.0,FAIL
+new_days,E10,Persistence: still remembered one day later,22,25,0.88,0.7,0.958,,reported
+new_days,E10,Stale question: right place one day later,4,25,0.16,0.064,0.347,,reported
+new_days,E1,Mean reciprocal rank,,25,0.4267,,,,reported
+new_days,E4,Expected calibration error (direct answers),,18,0.5423,,,,reported
+all,E6,"Server latency p95, ms (ask route, in-process)",,208,404.0,,,500,PASS
+all,E11,Sessions leaked into another wearer's memory,0,120,0.0,,,0.0,PASS
+all,E13,Store bytes per hour of capture,,120,2301674,,,,reported
+all,E5,Compaction drop in memory accuracy (points; 3/34 -> 3/34),,34,0.0,,,15,PASS
+all,E5,Compaction drop in answer accuracy (points; 3/34 -> 3/34),,34,0.0,,,15,PASS
+all,E7,Room segmentation / change F1 / correct room,,,,,,,NOT RUN (needs a human or hardware)
+all,E8,Detection P/R/F1 on boxes,,,,,,,NOT RUN (needs a human or hardware)
+all,E3,Human review of cited evidence,,,,,,,NOT RUN (needs a human or hardware)
+all,E6,End-to-end latency on the phone,,,,,,,NOT RUN (needs a human or hardware)
+all,E9,Controlled room geometry,,,,,,,NOT RUN (needs a human or hardware)
+all,E12,Live reliability and soak,,,,,,,NOT RUN (needs a human or hardware)
+all,E14,Speech input,,,,,,,NOT RUN (needs a human or hardware)
+all,E15,Security and privacy,,,,,,,NOT RUN (needs a human or hardware)
+all,E16,Usability (SUS),,,,,,,NOT RUN (needs a human or hardware)
+all,E19,MemPal comparison,,,,,,,NOT RUN (needs a human or hardware)
