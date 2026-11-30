@@ -1,0 +1,170 @@
+{
+ "questions_item_actually_present": [
+  [
+   "A2_ALICE",
+   "wallet_absent_d2"
+  ],
+  [
+   "A2_ALICE",
+   "wallet_absent_d3"
+  ],
+  [
+   "A2_ALICE",
+   "wallet_absent_d5"
+  ],
+  [
+   "A2_ALICE",
+   "wallet_absent_d6"
+  ],
+  [
+   "A2_ALICE",
+   "watch_absent_d2"
+  ],
+  [
+   "A2_ALICE",
+   "watch_absent_d5"
+  ],
+  [
+   "A4_LUCIA",
+   "wallet_absent_d6"
+  ],
+  [
+   "A4_LUCIA",
+   "watch_absent_d2"
+  ],
+  [
+   "A4_LUCIA",
+   "watch_absent_d5"
+  ],
+  [
+   "A5_KATRINA",
+   "remote_control_absent_d2"
+  ],
+  [
+   "A6_SHURE",
+   "wallet_absent_d6"
+  ],
+  [
+   "A6_SHURE",
+   "watch_absent_d2"
+  ]
+ ],
+ "n_unsure": 6,
+ "original": {
+  "yoloe": {
+   "correct_not_seen": [
+    86,
+    97
+   ],
+   "rate": 0.887,
+   "ci": [
+    0.808,
+    0.935
+   ],
+   "false_found": [
+    11,
+    97
+   ],
+   "false_found_rate": 0.113
+  },
+  "sam3": {
+   "correct_not_seen": [
+    49,
+    97
+   ],
+   "rate": 0.505,
+   "ci": [
+    0.407,
+    0.603
+   ],
+   "false_found": [
+    48,
+    97
+   ],
+   "false_found_rate": 0.495
+  },
+  "mcnemar": {
+   "only_yoloe": 39,
+   "only_sam3": 2,
+   "p": 0.0
+  }
+ },
+ "audited (drop item-present questions)": {
+  "yoloe": {
+   "correct_not_seen": [
+    81,
+    85
+   ],
+   "rate": 0.953,
+   "ci": [
+    0.885,
+    0.982
+   ],
+   "false_found": [
+    4,
+    85
+   ],
+   "false_found_rate": 0.047
+  },
+  "sam3": {
+   "correct_not_seen": [
+    49,
+    85
+   ],
+   "rate": 0.576,
+   "ci": [
+    0.47,
+    0.676
+   ],
+   "false_found": [
+    36,
+    85
+   ],
+   "false_found_rate": 0.424
+  },
+  "mcnemar": {
+   "only_yoloe": 34,
+   "only_sam3": 2,
+   "p": 0.0
+  }
+ },
+ "audited, also drop unsure": {
+  "yoloe": {
+   "correct_not_seen": [
+    76,
+    79
+   ],
+   "rate": 0.962,
+   "ci": [
+    0.894,
+    0.987
+   ],
+   "false_found": [
+    3,
+    79
+   ],
+   "false_found_rate": 0.038
+  },
+  "sam3": {
+   "correct_not_seen": [
+    48,
+    79
+   ],
+   "rate": 0.608,
+   "ci": [
+    0.497,
+    0.708
+   ],
+   "false_found": [
+    31,
+    79
+   ],
+   "false_found_rate": 0.392
+  },
+  "mcnemar": {
+   "only_yoloe": 29,
+   "only_sam3": 1,
+   "p": 0.0
+  }
+ }
+}

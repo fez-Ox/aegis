@@ -79,3 +79,31 @@ no pipeline changes, leaked no sessions and kept evidence on every answer. But
 an open-vocabulary detector that finds more is not automatically better for
 memory. Over-detection turns into false "I saw it" answers. YOLOE stays the
 default detector.
+
+## Blind audit of the "not seen" answer key (added after v2)
+
+A "not seen" question is made when the captions never mention the item in that
+hour, but captions are not inventories. All 59 FALSE_FOUND answers (48 SAM3,
+11 YOLOE) were exported with the cited frame and object box, shuffled, with
+the detector hidden, and labelled by hand
+(`scripts/audit_false_found.py`, `evaluation/reports/heldout_v2/audit/`).
+
+| Boxed object really is the item? | SAM3 | YOLOE |
+|---|---|---|
+| Yes, the answer key was wrong | 10 | 5 |
+| No, a real false "found" | 33 | 5 |
+| Can't tell | 5 | 1 |
+
+12 questions had the item really present, so they are dropped for **both** arms.
+The original answer key is unchanged, and both versions are reported:
+
+| E4 (target) | YOLOE original | YOLOE audited | SAM3 original | SAM3 audited |
+|---|---|---|---|---|
+| Correct "not seen" (≥ 80 %) | 86/97 (89 %) | 81/85 (95 %) | 49/97 (51 %) | 49/85 (58 %) |
+| False found (≤ 5 %) | 11/97 (11 %) FAIL | 4/85 (4.7 %, CI 1.8–11.5) PASS | 48/97 (49 %) | 36/85 (42 %) FAIL |
+
+The gap between the arms survives the audit (paired McNemar 34 vs 2,
+p < 0.001). SAM3's false "found" answers are mostly real. In 10 of its 33
+confirmed errors, the cited object was first detected as something else (a
+bottle, phone or clothes later answering for "medicine" or "watch"). Source:
+`audited_e4.json`.
