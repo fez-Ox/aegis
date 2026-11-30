@@ -45,7 +45,7 @@ from aegis.memory.repository import (
     get_repository,
     latest_states_from_graph,
 )
-from aegis.nlq import AnswerEngine, memory_view_from_repo
+from aegis.nlq import AnswerEngine, AnswerPolicy, memory_view_from_repo
 
 logger = logging.getLogger("aegis.api")
 
@@ -607,7 +607,7 @@ def _crop_url(
 
 @lru_cache(maxsize=1)
 def _ask_engine() -> AnswerEngine:
-    return AnswerEngine()
+    return AnswerEngine(policy=AnswerPolicy.from_env())
 
 
 def _answer_question(

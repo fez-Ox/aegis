@@ -8,6 +8,7 @@ state. Intents ``temporal`` and ``activity`` are explicit, honest stubs.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -27,6 +28,23 @@ from .dictionary import DictionaryIndex
 
 IN_HAND = "carried_by_user"
 PLURAL = frozenset({"shoes", "keys", "glasses", "clothes", "pants", "boots"})
+
+
+@dataclass(frozen=True)
+class AnswerPolicy:
+    """Answer-time switches. Defaults reproduce the v2 behaviour exactly.
+
+    ``use_last_supported``: a carried object that is out of view is answered
+    from where it was last seen resting (``state["last_supported"]``, attached
+    by the store), "I last saw you pick up your keys from the desk", instead of
+    "you were last seen carrying your keys", which names no place.
+    """
+
+    use_last_supported: bool = False
+
+    @classmethod
+    def from_env(cls) -> AnswerPolicy:
+        return cls(use_last_supported=os.getenv("AEGIS_ANSWER_LAST_SUPPORTED", "0") == "1")
 
 
 class Intent(str, Enum):
@@ -125,9 +143,12 @@ def memory_view_from_graph(
 
 
 class AnswerEngine:
-    def __init__(self, dictionary: DictionaryIndex | None = None) -> None:
+    def __init__(
+        self, dictionary: DictionaryIndex | None = None, policy: AnswerPolicy | None = None
+    ) -> None:
         self.dictionary = dictionary or DictionaryIndex.seeded()
         self.vocabulary = default_vocabulary()
+        self.policy = policy or AnswerPolicy()
 
     def _canonical(self, item: str | None) -> str | None:
         """Map dictionary words ("cup") onto stored canonicals ("mug")."""
@@ -443,6 +464,30 @@ class AnswerEngine:
             reverse=True,
         )
         primary = candidates[0]
+        picked_up_from = None
+        if (
+            self.policy.use_last_supported
+            and primary.get("relation") == IN_HAND
+            and not primary.get("is_active_view")
+            and isinstance(primary.get("last_supported"), dict)
+        ):
+            support = primary["last_supported"]
+            picked_up_from = {
+                **primary,
+                "relation": support["relation"],
+                "anchor_id": support["anchor_id"],
+                "anchor_label": support["anchor_label"],
+                "room_id": support["room_id"],
+                "room_label": support["room_label"],
+                "relation_certain": support.get("relation_certain"),
+                "evidence_id": support.get("evidence_id") or primary.get("evidence_id"),
+                # Never more confident than either the pick-up or the resting place.
+                "confidence": min(
+                    float(primary.get("confidence") or 0.0),
+                    float(support.get("confidence") or 0.0),
+                ),
+            }
+            primary = picked_up_from
         assessment = calibrated_confidence(primary, reference_time(states))
         if assessment["reason"] is not None:
             reason = assessment["reason"]
@@ -456,7 +501,11 @@ class AnswerEngine:
                     "low_confidence": "I'm not confident enough to say where that is.",
                 }.get(reason, "I'm not confident enough to say where that is."),
             )
-        answer = self._compose(item, primary)
+        answer = (
+            self._compose_picked_up(item, primary)
+            if picked_up_from is not None
+            else self._compose(item, primary)
+        )
         evidence = [
             answer_evidence(
                 primary,
@@ -486,6 +535,24 @@ class AnswerEngine:
         # At most two sentences, always.
         result.answer = self._cap(result.answer)
         return result
+
+    def _compose_picked_up(self, item: str, state: dict[str, Any]) -> str:
+        """Carried, out of view: the last place it rested, and the honest gap."""
+
+        name = item.replace("_", " ")
+        plural = item in PLURAL
+        pronoun = "them" if plural else "it"
+        return (
+            f"I last saw you pick up your {name} from {self._place_name(state)}"
+            f"{self._room_clause(state)}. I haven't seen where you put {pronoun} after that."
+        )
+
+    @staticmethod
+    def _place_name(state: dict[str, Any]) -> str:
+        anchor = state.get("anchor_label")
+        if anchor:
+            return str(anchor)
+        return "the floor" if state.get("relation") == "on_floor" else "a surface"
 
     def _compose(self, item: str, state: dict[str, Any]) -> str:
         name = item.replace("_", " ")

@@ -523,7 +523,67 @@ class HomeStore:
             ORDER BY i.instance_id
             """
         )
-        return [self._state_dict(row, row["last_seen_at"]) for row in rows]
+        states = [self._state_dict(row, row["last_seen_at"]) for row in rows]
+        return self._with_last_supported(states, None)
+
+    def _with_last_supported(
+        self, states: list[dict[str, Any]], cutoff: str | None
+    ) -> list[dict[str, Any]]:
+        """Attach where each carried object was last seen resting (Step 4).
+
+        A carried state has no anchor. Its earlier history is still in
+        ``state_run``, so the most recent non-carried run with an anchor that
+        began before the carried run is the last *supported* location: where
+        it was picked up from. Pure data: callers decide whether to use it.
+        """
+
+        carried = {
+            s["instance_id"]: s for s in states if s.get("relation") == "carried_by_user"
+        }
+        if not carried:
+            return states
+        marks = ",".join("?" for _ in carried)
+        params: list[Any] = list(carried)
+        cutoff_clause = ""
+        if cutoff is not None:
+            cutoff_clause = "AND sr.start_at <= ?"
+            params.append(cutoff)
+        rows = self.query(
+            f"""
+            WITH ranked AS (
+              SELECT sr.*, ROW_NUMBER() OVER (
+                       PARTITION BY sr.instance_id
+                       ORDER BY sr.start_at DESC, sr.run_id DESC) AS rn
+              FROM state_run sr
+              WHERE sr.instance_id IN ({marks})
+                AND sr.relation != 'carried_by_user'
+                AND sr.anchor_id IS NOT NULL {cutoff_clause}
+            )
+            SELECT ranked.*, a.label AS anchor_label, r.label AS room_label
+            FROM ranked
+            LEFT JOIN anchor a ON a.anchor_id = ranked.anchor_id
+            LEFT JOIN room r ON r.room_id = ranked.room_id
+            WHERE ranked.rn = 1
+            """,
+            params,
+        )
+        for row in rows:
+            state = carried[row["instance_id"]]
+            started = state.get("run_start_wallclock")
+            if started is not None and row["start_at"] > started:
+                continue
+            state["last_supported"] = {
+                "anchor_id": row["anchor_id"],
+                "anchor_label": row["anchor_label"],
+                "relation": row["relation"],
+                "room_id": row["room_id"],
+                "room_label": row["room_label"],
+                "until": row["end_at"],
+                "confidence": row["confidence"],
+                "relation_certain": bool(row["relation_certain"]),
+                "evidence_id": row["evidence_id"],
+            }
+        return states
 
     def states_as_of(
         self, as_of: str, *, since: str | None = None
@@ -565,7 +625,7 @@ class HomeStore:
             """,
             params,
         )
-        return [
+        states = [
             self._state_dict(
                 row,
                 row["end_at"],
@@ -580,6 +640,7 @@ class HomeStore:
             )
             for row in rows
         ]
+        return self._with_last_supported(states, cutoff)
 
     def state_at(
         self, canonical: str, at: str, *, tolerance_s: float = 180.0
