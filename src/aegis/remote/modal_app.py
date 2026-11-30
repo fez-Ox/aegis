@@ -362,3 +362,52 @@ def rerun_remote(dataset_id: str, config: dict[str, Any]) -> dict[str, Any]:
     result = run_rerun(dataset_id, config)
     data_volume.commit()
     return result
+
+
+@app.function(
+    image=CPU_IMAGE,
+    volumes={DATA_MOUNT: data_volume},
+    secrets=SECRETS,
+    cpu=0.25,
+    memory=1024,
+    timeout=86400,
+)
+def run_segments_remote(
+    dataset_ids: list[str], config: dict[str, Any], skip_existing: bool = True
+) -> list[dict[str, Any]]:
+    """Run preprocess -> VGGT -> detection for each segment, in order, inside Modal.
+
+    The laptop only starts this (``modal run --detach``); the sequencing that
+    ``run_pipeline._run_stages`` does locally happens here, so a dropped
+    client connection no longer cancels the run. A segment whose scene graph is
+    already on the volume is skipped; a failed segment is retried once.
+    """
+
+    import json
+    import time
+    from pathlib import Path
+
+    summary: list[dict[str, Any]] = []
+    for dataset_id in dataset_ids:
+        data_volume.reload()
+        graph = Path(DATA_MOUNT) / dataset_id / "outputs" / "objects" / "r4d_scene_graph.json"
+        if skip_existing and graph.exists():
+            summary.append({"dataset_id": dataset_id, "status": "skipped"})
+            print(json.dumps(summary[-1]), flush=True)
+            continue
+        started = time.time()
+        status = "ok"
+        for attempt in (1, 2):
+            try:
+                preprocess_video_remote.remote(dataset_id, config)
+                Reconstructor().run.remote(dataset_id, config)
+                Perception().run.remote(dataset_id, config)
+                status = "ok" if attempt == 1 else "ok_after_retry"
+                break
+            except Exception as err:  # noqa: BLE001 - report and retry once
+                status = f"failed: {type(err).__name__}: {err}"[:300]
+        summary.append(
+            {"dataset_id": dataset_id, "status": status, "seconds": round(time.time() - started, 1)}
+        )
+        print(json.dumps(summary[-1]), flush=True)
+    return summary
