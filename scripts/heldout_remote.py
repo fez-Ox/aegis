@@ -1,6 +1,6 @@
 """Run a held-out arm's GPU stages entirely inside Modal, so the laptop can go offline.
 
-One ``run_segments_remote`` call per wearer (in parallel) walks that wearer's
+One parent call fans out one ``run_segments_remote`` per wearer (in parallel), which walks that wearer's
 segments in day order: preprocess -> VGGT -> detection, skipping any segment
 whose scene graph is already on the volume. Started detached, the app keeps
 running if this machine disconnects or sleeps. Afterwards, pull the graphs and
@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 from aegis.core.config import config_to_dict, load_config
-from aegis.remote.modal_app import app, run_segments_remote
+from aegis.remote.modal_app import app, run_wearers_remote
 
 ARMS = {"yoloe": ("config/egolife.yaml", ""), "sam3": ("config/heldout_sam3.yaml", "_sam3")}
 PLAN = Path("evaluation/annotations/heldout_windows_v2.json")
@@ -53,16 +53,15 @@ def main(arm: str = "sam3", wearers: str = "", days: str = "", dry_run: bool = F
         print(f"{wearer}: {len(ids)} segments, {ids[0]} .. {ids[-1]}")
     if dry_run:
         return
-    calls = {wearer: run_segments_remote.spawn(ids, config) for wearer, ids in plan.items()}
-    for wearer, call in calls.items():
-        print(f"{wearer}: spawned {call.object_id}", flush=True)
-    for wearer, call in calls.items():
-        results = call.get()
+    # One trigger only: a detached app keeps just the last client-triggered
+    # function alive, so the per-wearer fan-out happens inside Modal.
+    results = run_wearers_remote.remote(plan, config)
+    for wearer, rows in results.items():
         counts: dict[str, int] = {}
-        for row in results:
+        for row in rows:
             key = row["status"].split(":")[0]
             counts[key] = counts.get(key, 0) + 1
         print(f"{wearer}: {counts}", flush=True)
-        for row in results:
+        for row in rows:
             if row["status"].startswith("failed"):
                 print(f"  {row}", flush=True)

@@ -411,3 +411,21 @@ def run_segments_remote(
         )
         print(json.dumps(summary[-1]), flush=True)
     return summary
+
+
+@app.function(image=CPU_IMAGE, cpu=0.25, memory=512, timeout=86400)
+def run_wearers_remote(
+    plan: dict[str, list[str]], config: dict[str, Any], skip_existing: bool = True
+) -> dict[str, list[dict[str, Any]]]:
+    """Fan ``run_segments_remote`` out over wearers from inside Modal.
+
+    ``modal run --detach`` keeps only the last function the client triggered
+    alive after a disconnect, so the client triggers this one parent and the
+    per-wearer calls are its children.
+    """
+
+    calls = {
+        wearer: run_segments_remote.spawn(ids, config, skip_existing)
+        for wearer, ids in plan.items()
+    }
+    return {wearer: call.get() for wearer, call in calls.items()}
