@@ -438,6 +438,24 @@ class _Sam3Result:
         self.names: dict[int, str] = {}
 
 
+def expand_vision(vision: Any, n: int) -> Any:
+    """Copy a batch-1 SAM3 vision output with every tensor viewed as batch ``n``.
+
+    ``expand`` makes views, not copies, so sharing one encoding across ``n``
+    prompts costs no extra memory for the features themselves.
+    """
+
+    def grow(value: Any) -> Any:
+        if hasattr(value, "expand") and hasattr(value, "shape") and len(value.shape) > 0:
+            return value.expand(n, *value.shape[1:])
+        if isinstance(value, (tuple, list)):
+            return type(value)(grow(item) for item in value)
+        return value
+
+    fields = {key: grow(vision[key]) for key in vision.keys()}
+    return type(vision)(**fields)
+
+
 class Sam3Adapter:
     """Batched SAM3 text prompts behind the ``model.predict`` interface.
 
@@ -453,6 +471,9 @@ class Sam3Adapter:
         self._model: Any = None
         self._processor: Any = None
         self._device: str = "cpu"
+        self._fast_ok = True
+        self._logged_path = False
+        self._text_cache: dict[tuple[str, ...], tuple[Any, Any]] = {}
 
     def set_classes(self, prompts: list[str]) -> None:
         self.prompts = list(prompts)
@@ -468,6 +489,74 @@ class Sam3Adapter:
             self.config.sam3_model, device_map=self._device
         ).to(self._device, dtype=torch.bfloat16)
         self._processor = Sam3Processor.from_pretrained(self.config.sam3_model)
+
+    def _chunks(self) -> list[list[str]]:
+        step = self.PROMPT_CHUNK
+        return [self.prompts[i : i + step] for i in range(0, len(self.prompts), step)]
+
+    def _post(self, outputs: Any, sizes: list) -> list[dict]:
+        return self._processor.post_process_instance_segmentation(
+            outputs, threshold=0.2, mask_threshold=0.5, target_sizes=sizes
+        )
+
+    def _predict_slow(self, pil: Any, torch: Any) -> list[dict]:
+        """Reference path: the image is re-encoded once per prompt."""
+
+        processed: list[dict] = []
+        for chunk in self._chunks():
+            inputs = self._processor(
+                images=[pil] * len(chunk), text=chunk, return_tensors="pt"
+            ).to(self._device)
+            with torch.no_grad():
+                outputs = self._model(**inputs)
+            processed += self._post(outputs, inputs["original_sizes"].tolist())
+            del inputs, outputs
+        if not self._logged_path:
+            print("[sam3] path=per-prompt")
+            self._logged_path = True
+        return processed
+
+    def _text_for(self, chunk: list[str], torch: Any) -> tuple[Any, Any]:
+        """Text features per prompt chunk, computed once per prompt set."""
+
+        key = tuple(chunk)
+        if key not in self._text_cache:
+            tokens = self._processor(text=chunk, return_tensors="pt").to(self._device)
+            with torch.no_grad():
+                embeds = self._model.get_text_features(
+                    input_ids=tokens["input_ids"], attention_mask=tokens["attention_mask"]
+                )
+            self._text_cache[key] = (embeds, tokens["attention_mask"])
+        return self._text_cache[key]
+
+    def _predict_fast(self, pil: Any, torch: Any) -> list[dict]:
+        """Encode the image once and decode every prompt against it.
+
+        Each prompt is an independent batch element in the reference path, so
+        sharing the (identical) image features gives the same outputs while
+        running the vision encoder once per frame instead of once per prompt.
+        """
+
+        image_inputs = self._processor(images=[pil], return_tensors="pt").to(self._device)
+        pixels = image_inputs["pixel_values"].to(dtype=self._model.dtype)
+        sizes = image_inputs["original_sizes"].tolist()
+        processed: list[dict] = []
+        with torch.no_grad():
+            vision = self._model.get_vision_features(pixel_values=pixels)
+            for chunk in self._chunks():
+                embeds, mask = self._text_for(chunk, torch)
+                outputs = self._model(
+                    vision_embeds=expand_vision(vision, len(chunk)),
+                    text_embeds=embeds,
+                    attention_mask=mask,
+                )
+                processed += self._post(outputs, sizes * len(chunk))
+                del outputs
+        del vision
+        if not self._logged_path:
+            print("[sam3] path=shared-encoder")
+            self._logged_path = True
+        return processed
 
     def predict(
         self,
@@ -488,25 +577,16 @@ class Sam3Adapter:
         results: list[_Sam3Result] = []
         for image in images:
             pil = Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-            # Each prompt is an independent batch element, so chunking the
-            # prompts changes memory only, not results (56 at once OOMs an L4).
             processed_all: list[dict] = []
-            for start in range(0, len(self.prompts), self.PROMPT_CHUNK):
-                chunk = self.prompts[start : start + self.PROMPT_CHUNK]
-                inputs = self._processor(
-                    images=[pil] * len(chunk),
-                    text=chunk,
-                    return_tensors="pt",
-                ).to(self._device)
-                with torch.no_grad():
-                    outputs = self._model(**inputs)
-                processed_all += self._processor.post_process_instance_segmentation(
-                    outputs,
-                    threshold=0.2,
-                    mask_threshold=0.5,
-                    target_sizes=inputs["original_sizes"].tolist(),
-                )
-                del inputs, outputs
+            if self._fast_ok:
+                try:
+                    processed_all = self._predict_fast(pil, torch)
+                except (RuntimeError, ValueError, TypeError, AttributeError, KeyError) as err:
+                    print(f"[sam3] shared-encoder path failed ({err}); using per-prompt path")
+                    self._fast_ok = False
+                    processed_all = []
+            if not self._fast_ok:
+                processed_all = self._predict_slow(pil, torch)
             raw: list[tuple[str, float, tuple[float, float, float, float]]] = []
             masks: list[Any] = []
             for prompt, processed in zip(self.prompts, processed_all, strict=True):
